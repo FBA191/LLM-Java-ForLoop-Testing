@@ -22,7 +22,7 @@ Preliminary master's research evaluating whether explicit for-loop iteration gui
 | Primary pairs jointly measurable | 16 |
 | Mean paired loop-bin coverage difference | +4.17 percentage points |
 
-The candidate R134 (Lang-42, Qwen 2.5 7B, loop-aware, seed 44) passed the fixed revision and had one assertion failure on the buggy revision. AI-assisted source/log review supports loop-related attribution; independent human review remains pending. The exploratory sample does not establish general model superiority.
+Trial R134 (Lang-42, Qwen 2.5 7B, loop-aware prompt, repeat 3, seed 44) was evaluated using the same generated test source on both revisions. All nine test methods passed on the fixed revision; on the buggy revision, nine methods executed with one assertion failure and no runtime errors. The failing `testEscapeWithUnicodeChar` expected decimal character reference `&#128512;` (Unicode code point `U+1F600`), while the buggy revision returned `&#55357;&#56832;` as separate UTF-16 surrogate references. The historical source change and assertion logs provide preliminary evidence that the observed failure is associated with the selected loop defect. This remains a candidate detection pending independent technical confirmation, not a confirmed independently verified result. The exploratory sample does not establish general model superiority.
 
 ### Interpretation of R134 review labels
 
