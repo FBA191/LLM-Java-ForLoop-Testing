@@ -1,0 +1,95 @@
+Generate Java unit tests for the focal method below. Use only the supplied production-code context, the Java standard library, and the accessible API signatures of this version. Infer expected externally observable behavior from the method's contract and surrounding source. Exercise representative normal and boundary inputs, plus exceptional inputs only where appropriate. Write meaningful assertions that could reveal incorrect behavior, not assertions that merely reproduce arbitrary implementation details.
+
+Return exactly one Java source file, with the required package, containing public class GeneratedLoopTest extending junit.framework.TestCase. Use public void test...() methods, JUnit 3 assertions, valid Java 11 syntax, and imports that match this version. Make tests deterministic and self-contained. Do not use reflection, private members, external files, network access, subprocesses, native code, sleeps, environment modification, or test dependencies beyond JUnit and the production API. In-memory strings, arrays and streams are allowed. Do not modify production code. Return only the Java source code (a single Java code fence is acceptable).
+
+Additionally, design tests specifically around the selected conventional for-loop in the focal method. When feasible, exercise zero iterations (distinguish bypass of the whole loop from zero body executions), exactly one iteration, and multiple iterations. Consider initialization, continuation conditions, updates, boundary values, early exits and values processed inside the loop. Use observable assertions to check correctness of the behavior produced by these paths. Do not invent infeasible iteration counts or rely on implementation edits to measure them.
+Selected loop header (from the supplied method): for (int i = 0; i < p1.length; i++)
+
+Required package: org.apache.commons.math.util
+Focal class: org.apache.commons.math.util.MathUtils
+Focal method: distance
+
+PRODUCTION SOURCE (focal method)
+/**
+     * Calculates the L<sub>2</sub> (Euclidean) distance between two points.
+     *
+     * @param p1 the first point
+     * @param p2 the second point
+     * @return the L<sub>2</sub> distance between the two points
+     */
+    public static double distance(int[] p1, int[] p2) {
+      int sum = 0;
+      for (int i = 0; i < p1.length; i++) {
+          final int dp = p1[i] - p2[i];
+          sum += dp * dp;
+      }
+      return Math.sqrt(sum);
+    }
+
+
+ACCESSIBLE PRODUCTION API DECLARATIONS (same version)
+Compiled from "MathUtils.java"
+public final class org.apache.commons.math.util.MathUtils {
+  public static final double EPSILON;
+  public static final double SAFE_MIN;
+  public static final double TWO_PI;
+  static final boolean $assertionsDisabled;
+  public static int addAndCheck(int, int);
+  public static long addAndCheck(long, long);
+  public static long binomialCoefficient(int, int);
+  public static double binomialCoefficientDouble(int, int);
+  public static double binomialCoefficientLog(int, int);
+  public static int compareTo(double, double, double);
+  public static double cosh(double);
+  public static boolean equals(double, double);
+  public static boolean equals(double, double, double);
+  public static boolean equals(double, double, int);
+  public static boolean equals(double[], double[]);
+  public static long factorial(int);
+  public static double factorialDouble(int);
+  public static double factorialLog(int);
+  public static int gcd(int, int);
+  public static int hash(double);
+  public static int hash(double[]);
+  public static byte indicator(byte);
+  public static double indicator(double);
+  public static float indicator(float);
+  public static int indicator(int);
+  public static long indicator(long);
+  public static short indicator(short);
+  public static int lcm(int, int);
+  public static double log(double, double);
+  public static int mulAndCheck(int, int);
+  public static long mulAndCheck(long, long);
+  public static double nextAfter(double, double);
+  public static double scalb(double, int);
+  public static double normalizeAngle(double, double);
+  public static double[] normalizeArray(double[], double) throws java.lang.ArithmeticException, java.lang.IllegalArgumentException;
+  public static double round(double, int);
+  public static double round(double, int, int);
+  public static float round(float, int);
+  public static float round(float, int, int);
+  public static byte sign(byte);
+  public static double sign(double);
+  public static float sign(float);
+  public static int sign(int);
+  public static long sign(long);
+  public static short sign(short);
+  public static double sinh(double);
+  public static int subAndCheck(int, int);
+  public static long subAndCheck(long, long);
+  public static int pow(int, int) throws java.lang.IllegalArgumentException;
+  public static int pow(int, long) throws java.lang.IllegalArgumentException;
+  public static long pow(long, int) throws java.lang.IllegalArgumentException;
+  public static long pow(long, long) throws java.lang.IllegalArgumentException;
+  public static java.math.BigInteger pow(java.math.BigInteger, int) throws java.lang.IllegalArgumentException;
+  public static java.math.BigInteger pow(java.math.BigInteger, long) throws java.lang.IllegalArgumentException;
+  public static java.math.BigInteger pow(java.math.BigInteger, java.math.BigInteger) throws java.lang.IllegalArgumentException;
+  public static double distance1(double[], double[]);
+  public static int distance1(int[], int[]);
+  public static double distance(double[], double[]);
+  public static double distance(int[], int[]);
+  public static double distanceInf(double[], double[]);
+  public static int distanceInf(int[], int[]);
+  static {};
+}

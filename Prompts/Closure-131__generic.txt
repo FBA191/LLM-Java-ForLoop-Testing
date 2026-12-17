@@ -1,0 +1,35 @@
+Generate Java unit tests for the focal method below. Use only the supplied production-code context, the Java standard library, and the accessible API signatures of this version. Infer expected externally observable behavior from the method's contract and surrounding source. Exercise representative normal and boundary inputs, plus exceptional inputs only where appropriate. Write meaningful assertions that could reveal incorrect behavior, not assertions that merely reproduce arbitrary implementation details.
+
+Return exactly one Java source file, with the required package, containing public class GeneratedLoopTest extending junit.framework.TestCase. Use public void test...() methods, JUnit 3 assertions, valid Java 11 syntax, and imports that match this version. Make tests deterministic and self-contained. Do not use reflection, private members, external files, network access, subprocesses, native code, sleeps, environment modification, or test dependencies beyond JUnit and the production API. In-memory strings, arrays and streams are allowed. Do not modify production code. Return only the Java source code (a single Java code fence is acceptable).
+
+Required package: com.google.javascript.rhino
+Focal class: com.google.javascript.rhino.TokenStream
+Focal method: isJSIdentifier
+
+PRODUCTION SOURCE (focal method)
+    public static boolean isJSIdentifier(String s) {
+      int length = s.length();
+
+      if (length == 0 ||
+          !Character.isJavaIdentifierStart(s.charAt(0))) {
+        return false;
+      }
+
+      for (int i = 1; i < length; i++) {
+        if (
+            !Character.isJavaIdentifierPart(s.charAt(i))) {
+          return false;
+        }
+      }
+
+      return true;
+    }
+
+
+ACCESSIBLE PRODUCTION API DECLARATIONS (same version)
+Compiled from "TokenStream.java"
+public class com.google.javascript.rhino.TokenStream {
+  public com.google.javascript.rhino.TokenStream();
+  public static boolean isKeyword(java.lang.String);
+  public static boolean isJSIdentifier(java.lang.String);
+}

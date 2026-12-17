@@ -1,0 +1,11 @@
+﻿group,key,metric,matched_measured_pairs,mean_delta_pp,median_delta_pp,positive,zero,negative
+overall,all_primary,line,16,-1.546052631578947,0.0,1,11,4
+overall,all_primary,branch,16,-0.9374999999999991,0.0,1,11,4
+overall,all_primary,loop,16,4.166666666666667,0.0,3,11,2
+model,llama3.1:8b,loop,6,22.22222222222222,16.666666666666668,3,3,0
+model,qwen2.5-coder:7b,loop,6,-5.5555555555555545,0.0,0,5,1
+model,qwen2.5:7b,loop,4,-8.333333333333332,0.0,0,3,1
+case,Closure-131,loop,6,1.1842378929335002e-15,0.0,1,4,1
+case,Closure-65,loop,0,,,0,0,0
+case,Lang-42,loop,3,0.0,0.0,0,3,0
+case,Math-79,loop,7,9.523809523809524,0.0,2,4,1

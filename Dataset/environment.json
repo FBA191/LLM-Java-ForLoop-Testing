@@ -1,0 +1,17 @@
+{
+  "models": {
+    "qwen2.5:7b": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "qwen2.5-coder:7b": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "llama3.1:8b": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e"
+  },
+  "ollama_version": {
+    "version": "0.40.22"
+  },
+  "options": {
+    "temperature": 0.2,
+    "num_ctx": 8192,
+    "num_predict": 2200
+  },
+  "prepared_manifest_sha256": "4b14c0ace5aaf520bb0143d034109fc6dcc9ddcd2dacc8acd8273561b886025f",
+  "runner_sha256": "0336cabf44c022dfee2529e1de8dd170dcda1ba8a989107a1d4bf07d40110997"
+}

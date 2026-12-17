@@ -1,0 +1,139 @@
+Generate Java unit tests for the focal method below. Use only the supplied production-code context, the Java standard library, and the accessible API signatures of this version. Infer expected externally observable behavior from the method's contract and surrounding source. Exercise representative normal and boundary inputs, plus exceptional inputs only where appropriate. Write meaningful assertions that could reveal incorrect behavior, not assertions that merely reproduce arbitrary implementation details.
+
+Return exactly one Java source file, with the required package, containing public class GeneratedLoopTest extending junit.framework.TestCase. Use public void test...() methods, JUnit 3 assertions, valid Java 11 syntax, and imports that match this version. Make tests deterministic and self-contained. Do not use reflection, private members, external files, network access, subprocesses, native code, sleeps, environment modification, or test dependencies beyond JUnit and the production API. In-memory strings, arrays and streams are allowed. Do not modify production code. Return only the Java source code (a single Java code fence is acceptable).
+
+Required package: com.google.javascript.jscomp
+Focal class: com.google.javascript.jscomp.ReferenceCollectingCallback.ReferenceCollection
+Focal method: isAssignedOnceInLifetime
+
+PRODUCTION SOURCE (focal method)
+/**
+     * @return Whether the variable is only assigned a value once for its
+     *     lifetime.
+     */
+    boolean isAssignedOnceInLifetime() {
+      Reference ref = getOneAndOnlyAssignment();
+      if (ref == null) {
+        return false;
+      }
+
+      // Make sure this assignment is not in a loop.
+      for (BasicBlock block = ref.getBasicBlock();
+           block != null; block = block.getParent()) {
+        if (block.isFunction) {
+          break;
+        } else if (block.isLoop) {
+          return false;
+        }
+      }
+
+      return true;
+    }
+
+
+ACCESSIBLE PRODUCTION API DECLARATIONS (same version)
+Compiled from "ReferenceCollectingCallback.java"
+class com.google.javascript.jscomp.ReferenceCollectingCallback$ReferenceCollection implements java.lang.Iterable<com.google.javascript.jscomp.ReferenceCollectingCallback$Reference> {
+  java.util.List<com.google.javascript.jscomp.ReferenceCollectingCallback$Reference> references;
+  com.google.javascript.jscomp.ReferenceCollectingCallback$ReferenceCollection();
+  public java.util.Iterator<com.google.javascript.jscomp.ReferenceCollectingCallback$Reference> iterator();
+  void add(com.google.javascript.jscomp.ReferenceCollectingCallback$Reference);
+  protected boolean isWellDefined();
+  boolean isEscaped();
+  com.google.javascript.jscomp.ReferenceCollectingCallback$Reference getInitializingReference();
+  com.google.javascript.jscomp.ReferenceCollectingCallback$Reference getInitializingReferenceForConstants();
+  boolean isAssignedOnceInLifetime();
+  boolean isNeverAssigned();
+  boolean firstReferenceIsAssigningDeclaration();
+}
+
+Compiled from "ReferenceCollectingCallback.java"
+final class com.google.javascript.jscomp.ReferenceCollectingCallback$Reference implements com.google.javascript.rhino.jstype.StaticReference<com.google.javascript.rhino.jstype.JSType> {
+  com.google.javascript.jscomp.ReferenceCollectingCallback$Reference(com.google.javascript.rhino.Node, com.google.javascript.jscomp.NodeTraversal, com.google.javascript.jscomp.ReferenceCollectingCallback$BasicBlock);
+  static com.google.javascript.jscomp.ReferenceCollectingCallback$Reference newBleedingFunction(com.google.javascript.jscomp.NodeTraversal, com.google.javascript.jscomp.ReferenceCollectingCallback$BasicBlock, com.google.javascript.rhino.Node);
+  static com.google.javascript.jscomp.ReferenceCollectingCallback$Reference createRefForTest(com.google.javascript.jscomp.CompilerInput);
+  com.google.javascript.jscomp.ReferenceCollectingCallback$Reference cloneWithNewScope(com.google.javascript.jscomp.Scope);
+  public com.google.javascript.jscomp.Scope$Var getSymbol();
+  public com.google.javascript.rhino.Node getNode();
+  public com.google.javascript.rhino.InputId getInputId();
+  public com.google.javascript.rhino.jstype.StaticSourceFile getSourceFile();
+  boolean isDeclaration();
+  boolean isVarDeclaration();
+  boolean isHoistedFunction();
+  boolean isInitializingDeclaration();
+  com.google.javascript.rhino.Node getAssignedValue();
+  com.google.javascript.jscomp.ReferenceCollectingCallback$BasicBlock getBasicBlock();
+  com.google.javascript.rhino.Node getParent();
+  static {};
+}
+[Other declarations omitted for context limit.]
+
+Compiled from "ReferenceCollectingCallback.java"
+final class com.google.javascript.jscomp.ReferenceCollectingCallback$BasicBlock {
+  com.google.javascript.jscomp.ReferenceCollectingCallback$BasicBlock(com.google.javascript.jscomp.ReferenceCollectingCallback$BasicBlock, com.google.javascript.rhino.Node);
+  com.google.javascript.jscomp.ReferenceCollectingCallback$BasicBlock getParent();
+  boolean isGlobalScopeBlock();
+  boolean provablyExecutesBefore(com.google.javascript.jscomp.ReferenceCollectingCallback$BasicBlock);
+  static boolean access$100(com.google.javascript.jscomp.ReferenceCollectingCallback$BasicBlock);
+  static boolean access$200(com.google.javascript.jscomp.ReferenceCollectingCallback$BasicBlock);
+}
+
+Compiled from "Scope.java"
+public class com.google.javascript.jscomp.Scope implements com.google.javascript.rhino.jstype.StaticScope<com.google.javascript.rhino.jstype.JSType>, com.google.javascript.rhino.jstype.StaticSymbolTable<com.google.javascript.jscomp.Scope$Var, com.google.javascript.jscomp.Scope$Var> {
+  com.google.javascript.jscomp.Scope(com.google.javascript.jscomp.Scope, com.google.javascript.rhino.Node);
+  static com.google.javascript.jscomp.Scope createGlobalScope(com.google.javascript.rhino.Node);
+  static com.google.javascript.jscomp.Scope createLatticeBottom(com.google.javascript.rhino.Node);
+  int getDepth();
+  boolean isBottom();
+  public com.google.javascript.rhino.Node getRootNode();
+  public com.google.javascript.jscomp.Scope getParent();
+  com.google.javascript.jscomp.Scope getGlobalScope();
+  public com.google.javascript.rhino.jstype.StaticScope<com.google.javascript.rhino.jstype.JSType> getParentScope();
+  public com.google.javascript.rhino.jstype.JSType getTypeOfThis();
+  com.google.javascript.jscomp.Scope$Var declare(java.lang.String, com.google.javascript.rhino.Node, com.google.javascript.rhino.jstype.JSType, com.google.javascript.jscomp.CompilerInput);
+  com.google.javascript.jscomp.Scope$Var declare(java.lang.String, com.google.javascript.rhino.Node, com.google.javascript.rhino.jstype.JSType, com.google.javascript.jscomp.CompilerInput, boolean);
+  void undeclare(com.google.javascript.jscomp.Scope$Var);
+  public com.google.javascript.jscomp.Scope$Var getSlot(java.lang.String);
+  static {};
+}
+[Other declarations omitted for context limit.]
+
+Compiled from "Node.java"
+public class com.google.javascript.rhino.Node implements java.lang.Cloneable,java.io.Serializable {
+  public static final int JSDOC_INFO_PROP;
+  public static final int VAR_ARGS_NAME;
+  public static final int INCRDECR_PROP;
+  public static final int QUOTED_PROP;
+  public static final int OPT_ARG_NAME;
+  public static final int SYNTHETIC_BLOCK_PROP;
+  public static final int EMPTY_BLOCK;
+  public static final int ORIGINALNAME_PROP;
+  public static final int SIDE_EFFECT_FLAGS;
+  public static final int IS_CONSTANT_NAME;
+  public static final int IS_NAMESPACE;
+  public static final int IS_DISPATCHER;
+  public static final int DIRECTIVES;
+  public static final int DIRECT_EVAL;
+  public static final int FREE_CALL;
+  public static final int STATIC_SOURCE_FILE;
+  public static final int LENGTH;
+  public static final int INPUT_ID;
+  public static final int SLASH_V;
+  public static final int INFERRED_FUNCTION;
+  public static final int CHANGE_TIME;
+  public static final int REFLECTED_OBJECT;
+  public static final int LAST_PROP;
+  public static final int DECR_FLAG;
+  public static final int POST_FLAG;
+  int type;
+  com.google.javascript.rhino.Node next;
+  public static final int COLUMN_BITS;
+  public static final int MAX_COLUMN_NUMBER;
+  public static final int COLUMN_MASK;
+  public static final int FLAG_GLOBAL_STATE_UNMODIFIED;
+  public static final int FLAG_THIS_UNMODIFIED;
+  public static final int FLAG_ARGUMENTS_UNMODIFIED;
+  public static final int FLAG_NO_THROWS;
+  public int getType();
+}
+[Other declarations omitted for context limit.]

@@ -1,0 +1,78 @@
+﻿trial,case,model,variant,first_diagnostic
+R003,JacksonDatabind-93,llama3.1:8b,loop_aware,DeserializationContext is abstract; cannot be instantiated
+R005,Closure-120,llama3.1:8b,generic,cannot find symbol
+R006,Closure-120,llama3.1:8b,loop_aware,cannot find symbol
+R007,Closure-120,llama3.1:8b,generic,cannot find symbol
+R008,Closure-120,llama3.1:8b,loop_aware,cannot find symbol
+R009,Closure-65,llama3.1:8b,loop_aware,cannot find symbol
+R010,Closure-65,llama3.1:8b,generic,cannot find symbol
+R013,Closure-120,llama3.1:8b,loop_aware,cannot find symbol
+R014,Closure-120,llama3.1:8b,generic,cannot find symbol
+R016,Math-33,llama3.1:8b,generic,cannot find symbol
+R017,Math-33,llama3.1:8b,loop_aware,cannot find symbol
+R018,Math-33,llama3.1:8b,generic,cannot find symbol
+R020,Closure-65,llama3.1:8b,loop_aware,cannot find symbol
+R021,Math-33,llama3.1:8b,loop_aware,cannot find symbol
+R022,Math-33,llama3.1:8b,generic,cannot find symbol
+R023,Lang-42,llama3.1:8b,loop_aware,cannot find symbol
+R024,Lang-42,llama3.1:8b,generic,cannot find symbol
+R033,Lang-42,llama3.1:8b,loop_aware,"non-static method escape(Writer,String) cannot be referenced from a static context"
+R034,Lang-42,llama3.1:8b,generic,"non-static method escape(Writer,String) cannot be referenced from a static context"
+R035,Closure-65,llama3.1:8b,loop_aware,cannot find symbol
+R036,Closure-65,llama3.1:8b,generic,cannot find symbol
+R039,Compress-23,llama3.1:8b,loop_aware,cannot find symbol
+R040,Compress-23,llama3.1:8b,generic,"non-static method decode(InputStream,Coder,byte[]) cannot be referenced from a static context"
+R042,JacksonDatabind-93,llama3.1:8b,loop_aware,cannot find symbol
+R044,Compress-23,llama3.1:8b,loop_aware,cannot find symbol
+R045,Compress-23,llama3.1:8b,loop_aware,integer number too large
+R047,Lang-42,llama3.1:8b,loop_aware,"non-static method escape(Writer,String) cannot be referenced from a static context"
+R048,Lang-42,llama3.1:8b,generic,"non-static method escape(Writer,String) cannot be referenced from a static context"
+R053,Closure-120,qwen2.5-coder:7b,loop_aware,cannot find symbol
+R054,Closure-120,qwen2.5-coder:7b,generic,cannot find symbol
+R055,Math-33,qwen2.5-coder:7b,generic,cannot find symbol
+R056,Math-33,qwen2.5-coder:7b,loop_aware,cannot find symbol
+R059,JacksonDatabind-93,qwen2.5-coder:7b,loop_aware,no suitable method found for constructType(String)
+R060,JacksonDatabind-93,qwen2.5-coder:7b,generic,no suitable method found for constructType(String)
+R061,Math-33,qwen2.5-coder:7b,loop_aware,cannot find symbol
+R062,Math-33,qwen2.5-coder:7b,generic,cannot find symbol
+R063,Compress-23,qwen2.5-coder:7b,loop_aware,cannot find symbol
+R064,Compress-23,qwen2.5-coder:7b,generic,"non-static method decode(InputStream,Coder,byte[]) cannot be referenced from a static context"
+R070,Math-79,qwen2.5-coder:7b,loop_aware,integer number too large
+R073,Closure-65,qwen2.5-coder:7b,generic,incompatible types: Charset cannot be converted to CharsetEncoder
+R074,Closure-65,qwen2.5-coder:7b,loop_aware,cannot find symbol
+R079,Compress-23,qwen2.5-coder:7b,generic,"non-static method decode(InputStream,Coder,byte[]) cannot be referenced from a static context"
+R080,Compress-23,qwen2.5-coder:7b,loop_aware,cannot find symbol
+R081,Compress-23,qwen2.5-coder:7b,loop_aware,cannot find symbol
+R082,Compress-23,qwen2.5-coder:7b,generic,cannot find symbol
+R084,JacksonDatabind-93,qwen2.5-coder:7b,generic,JavaType is abstract; cannot be instantiated
+R086,Math-33,qwen2.5-coder:7b,loop_aware,cannot find symbol
+R087,Closure-120,qwen2.5-coder:7b,generic,cannot find symbol
+R088,Closure-120,qwen2.5-coder:7b,loop_aware,cannot find symbol
+R089,Closure-120,qwen2.5-coder:7b,generic,cannot find symbol
+R090,Closure-120,qwen2.5-coder:7b,loop_aware,cannot find symbol
+R091,Closure-65,qwen2.5-coder:7b,loop_aware,incompatible types: Charset cannot be converted to CharsetEncoder
+R093,Closure-65,qwen2.5-coder:7b,loop_aware,incompatible types: Charset cannot be converted to CharsetEncoder
+R096,Math-79,qwen2.5-coder:7b,generic,incompatible types: possible lossy conversion from double to int
+R099,Lang-42,qwen2.5:7b,loop_aware,cannot find symbol
+R100,Lang-42,qwen2.5:7b,generic,incompatible types: String is not a functional interface
+R107,Compress-23,qwen2.5:7b,generic,cannot find symbol
+R108,Compress-23,qwen2.5:7b,loop_aware,cannot find symbol
+R113,Math-33,qwen2.5:7b,loop_aware,cannot find symbol
+R114,Math-33,qwen2.5:7b,generic,cannot find symbol
+R115,Closure-120,qwen2.5:7b,generic,cannot find symbol
+R116,Closure-120,qwen2.5:7b,loop_aware,cannot find symbol
+R117,Closure-120,qwen2.5:7b,loop_aware,constructor BasicBlock in class BasicBlock cannot be applied to given types;
+R123,Compress-23,qwen2.5:7b,generic,cannot find symbol
+R124,Compress-23,qwen2.5:7b,loop_aware,cannot find symbol
+R125,Compress-23,qwen2.5:7b,generic,cannot find symbol
+R126,Compress-23,qwen2.5:7b,loop_aware,cannot find symbol
+R127,Lang-42,qwen2.5:7b,loop_aware,cannot find symbol
+R128,Lang-42,qwen2.5:7b,generic,cannot find symbol
+R129,Closure-120,qwen2.5:7b,generic,cannot find symbol
+R130,Closure-120,qwen2.5:7b,loop_aware,isFunction has private access in BasicBlock
+R132,Closure-65,qwen2.5:7b,loop_aware,illegal escape character
+R133,Lang-42,qwen2.5:7b,generic,cannot find symbol
+R136,Math-33,qwen2.5:7b,generic,cannot find symbol
+R137,Closure-65,qwen2.5:7b,generic,cannot find symbol
+R139,Math-33,qwen2.5:7b,generic,cannot find symbol
+R140,Math-33,qwen2.5:7b,loop_aware,cannot find symbol

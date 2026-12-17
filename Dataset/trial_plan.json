@@ -1,0 +1,1298 @@
+[
+  {
+    "trial": "R001",
+    "case": "Closure-131",
+    "stratum": "primary",
+    "model": "llama3.1:8b",
+    "variant": "loop_aware",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R002",
+    "case": "Closure-131",
+    "stratum": "primary",
+    "model": "llama3.1:8b",
+    "variant": "generic",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R003",
+    "case": "JacksonDatabind-93",
+    "stratum": "supplementary",
+    "model": "llama3.1:8b",
+    "variant": "loop_aware",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R004",
+    "case": "JacksonDatabind-93",
+    "stratum": "supplementary",
+    "model": "llama3.1:8b",
+    "variant": "generic",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R005",
+    "case": "Closure-120",
+    "stratum": "supplementary",
+    "model": "llama3.1:8b",
+    "variant": "generic",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R006",
+    "case": "Closure-120",
+    "stratum": "supplementary",
+    "model": "llama3.1:8b",
+    "variant": "loop_aware",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R007",
+    "case": "Closure-120",
+    "stratum": "supplementary",
+    "model": "llama3.1:8b",
+    "variant": "generic",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R008",
+    "case": "Closure-120",
+    "stratum": "supplementary",
+    "model": "llama3.1:8b",
+    "variant": "loop_aware",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R009",
+    "case": "Closure-65",
+    "stratum": "primary",
+    "model": "llama3.1:8b",
+    "variant": "loop_aware",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R010",
+    "case": "Closure-65",
+    "stratum": "primary",
+    "model": "llama3.1:8b",
+    "variant": "generic",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R011",
+    "case": "Math-79",
+    "stratum": "primary",
+    "model": "llama3.1:8b",
+    "variant": "generic",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R012",
+    "case": "Math-79",
+    "stratum": "primary",
+    "model": "llama3.1:8b",
+    "variant": "loop_aware",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R013",
+    "case": "Closure-120",
+    "stratum": "supplementary",
+    "model": "llama3.1:8b",
+    "variant": "loop_aware",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R014",
+    "case": "Closure-120",
+    "stratum": "supplementary",
+    "model": "llama3.1:8b",
+    "variant": "generic",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R015",
+    "case": "Math-33",
+    "stratum": "supplementary",
+    "model": "llama3.1:8b",
+    "variant": "loop_aware",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R016",
+    "case": "Math-33",
+    "stratum": "supplementary",
+    "model": "llama3.1:8b",
+    "variant": "generic",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R017",
+    "case": "Math-33",
+    "stratum": "supplementary",
+    "model": "llama3.1:8b",
+    "variant": "loop_aware",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R018",
+    "case": "Math-33",
+    "stratum": "supplementary",
+    "model": "llama3.1:8b",
+    "variant": "generic",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R019",
+    "case": "Closure-65",
+    "stratum": "primary",
+    "model": "llama3.1:8b",
+    "variant": "generic",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R020",
+    "case": "Closure-65",
+    "stratum": "primary",
+    "model": "llama3.1:8b",
+    "variant": "loop_aware",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R021",
+    "case": "Math-33",
+    "stratum": "supplementary",
+    "model": "llama3.1:8b",
+    "variant": "loop_aware",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R022",
+    "case": "Math-33",
+    "stratum": "supplementary",
+    "model": "llama3.1:8b",
+    "variant": "generic",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R023",
+    "case": "Lang-42",
+    "stratum": "primary",
+    "model": "llama3.1:8b",
+    "variant": "loop_aware",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R024",
+    "case": "Lang-42",
+    "stratum": "primary",
+    "model": "llama3.1:8b",
+    "variant": "generic",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R025",
+    "case": "Closure-131",
+    "stratum": "primary",
+    "model": "llama3.1:8b",
+    "variant": "generic",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R026",
+    "case": "Closure-131",
+    "stratum": "primary",
+    "model": "llama3.1:8b",
+    "variant": "loop_aware",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R027",
+    "case": "Math-79",
+    "stratum": "primary",
+    "model": "llama3.1:8b",
+    "variant": "loop_aware",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R028",
+    "case": "Math-79",
+    "stratum": "primary",
+    "model": "llama3.1:8b",
+    "variant": "generic",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R029",
+    "case": "Math-79",
+    "stratum": "primary",
+    "model": "llama3.1:8b",
+    "variant": "generic",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R030",
+    "case": "Math-79",
+    "stratum": "primary",
+    "model": "llama3.1:8b",
+    "variant": "loop_aware",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R031",
+    "case": "Closure-131",
+    "stratum": "primary",
+    "model": "llama3.1:8b",
+    "variant": "loop_aware",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R032",
+    "case": "Closure-131",
+    "stratum": "primary",
+    "model": "llama3.1:8b",
+    "variant": "generic",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R033",
+    "case": "Lang-42",
+    "stratum": "primary",
+    "model": "llama3.1:8b",
+    "variant": "loop_aware",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R034",
+    "case": "Lang-42",
+    "stratum": "primary",
+    "model": "llama3.1:8b",
+    "variant": "generic",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R035",
+    "case": "Closure-65",
+    "stratum": "primary",
+    "model": "llama3.1:8b",
+    "variant": "loop_aware",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R036",
+    "case": "Closure-65",
+    "stratum": "primary",
+    "model": "llama3.1:8b",
+    "variant": "generic",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R037",
+    "case": "JacksonDatabind-93",
+    "stratum": "supplementary",
+    "model": "llama3.1:8b",
+    "variant": "generic",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R038",
+    "case": "JacksonDatabind-93",
+    "stratum": "supplementary",
+    "model": "llama3.1:8b",
+    "variant": "loop_aware",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R039",
+    "case": "Compress-23",
+    "stratum": "supplementary",
+    "model": "llama3.1:8b",
+    "variant": "loop_aware",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R040",
+    "case": "Compress-23",
+    "stratum": "supplementary",
+    "model": "llama3.1:8b",
+    "variant": "generic",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R041",
+    "case": "JacksonDatabind-93",
+    "stratum": "supplementary",
+    "model": "llama3.1:8b",
+    "variant": "generic",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R042",
+    "case": "JacksonDatabind-93",
+    "stratum": "supplementary",
+    "model": "llama3.1:8b",
+    "variant": "loop_aware",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R043",
+    "case": "Compress-23",
+    "stratum": "supplementary",
+    "model": "llama3.1:8b",
+    "variant": "generic",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R044",
+    "case": "Compress-23",
+    "stratum": "supplementary",
+    "model": "llama3.1:8b",
+    "variant": "loop_aware",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R045",
+    "case": "Compress-23",
+    "stratum": "supplementary",
+    "model": "llama3.1:8b",
+    "variant": "loop_aware",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R046",
+    "case": "Compress-23",
+    "stratum": "supplementary",
+    "model": "llama3.1:8b",
+    "variant": "generic",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R047",
+    "case": "Lang-42",
+    "stratum": "primary",
+    "model": "llama3.1:8b",
+    "variant": "loop_aware",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R048",
+    "case": "Lang-42",
+    "stratum": "primary",
+    "model": "llama3.1:8b",
+    "variant": "generic",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R049",
+    "case": "Math-79",
+    "stratum": "primary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "loop_aware",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R050",
+    "case": "Math-79",
+    "stratum": "primary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "generic",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R051",
+    "case": "Closure-131",
+    "stratum": "primary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "generic",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R052",
+    "case": "Closure-131",
+    "stratum": "primary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "loop_aware",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R053",
+    "case": "Closure-120",
+    "stratum": "supplementary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "loop_aware",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R054",
+    "case": "Closure-120",
+    "stratum": "supplementary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "generic",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R055",
+    "case": "Math-33",
+    "stratum": "supplementary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "generic",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R056",
+    "case": "Math-33",
+    "stratum": "supplementary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "loop_aware",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R057",
+    "case": "Lang-42",
+    "stratum": "primary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "generic",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R058",
+    "case": "Lang-42",
+    "stratum": "primary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "loop_aware",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R059",
+    "case": "JacksonDatabind-93",
+    "stratum": "supplementary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "loop_aware",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R060",
+    "case": "JacksonDatabind-93",
+    "stratum": "supplementary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "generic",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R061",
+    "case": "Math-33",
+    "stratum": "supplementary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "loop_aware",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R062",
+    "case": "Math-33",
+    "stratum": "supplementary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "generic",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R063",
+    "case": "Compress-23",
+    "stratum": "supplementary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "loop_aware",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R064",
+    "case": "Compress-23",
+    "stratum": "supplementary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "generic",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R065",
+    "case": "Closure-131",
+    "stratum": "primary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "loop_aware",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R066",
+    "case": "Closure-131",
+    "stratum": "primary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "generic",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R067",
+    "case": "Closure-131",
+    "stratum": "primary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "loop_aware",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R068",
+    "case": "Closure-131",
+    "stratum": "primary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "generic",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R069",
+    "case": "Math-79",
+    "stratum": "primary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "generic",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R070",
+    "case": "Math-79",
+    "stratum": "primary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "loop_aware",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R071",
+    "case": "JacksonDatabind-93",
+    "stratum": "supplementary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "loop_aware",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R072",
+    "case": "JacksonDatabind-93",
+    "stratum": "supplementary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "generic",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R073",
+    "case": "Closure-65",
+    "stratum": "primary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "generic",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R074",
+    "case": "Closure-65",
+    "stratum": "primary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "loop_aware",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R075",
+    "case": "Lang-42",
+    "stratum": "primary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "generic",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R076",
+    "case": "Lang-42",
+    "stratum": "primary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "loop_aware",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R077",
+    "case": "Lang-42",
+    "stratum": "primary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "loop_aware",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R078",
+    "case": "Lang-42",
+    "stratum": "primary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "generic",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R079",
+    "case": "Compress-23",
+    "stratum": "supplementary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "generic",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R080",
+    "case": "Compress-23",
+    "stratum": "supplementary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "loop_aware",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R081",
+    "case": "Compress-23",
+    "stratum": "supplementary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "loop_aware",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R082",
+    "case": "Compress-23",
+    "stratum": "supplementary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "generic",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R083",
+    "case": "JacksonDatabind-93",
+    "stratum": "supplementary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "loop_aware",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R084",
+    "case": "JacksonDatabind-93",
+    "stratum": "supplementary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "generic",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R085",
+    "case": "Math-33",
+    "stratum": "supplementary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "generic",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R086",
+    "case": "Math-33",
+    "stratum": "supplementary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "loop_aware",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R087",
+    "case": "Closure-120",
+    "stratum": "supplementary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "generic",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R088",
+    "case": "Closure-120",
+    "stratum": "supplementary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "loop_aware",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R089",
+    "case": "Closure-120",
+    "stratum": "supplementary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "generic",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R090",
+    "case": "Closure-120",
+    "stratum": "supplementary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "loop_aware",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R091",
+    "case": "Closure-65",
+    "stratum": "primary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "loop_aware",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R092",
+    "case": "Closure-65",
+    "stratum": "primary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "generic",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R093",
+    "case": "Closure-65",
+    "stratum": "primary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "loop_aware",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R094",
+    "case": "Closure-65",
+    "stratum": "primary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "generic",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R095",
+    "case": "Math-79",
+    "stratum": "primary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "loop_aware",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R096",
+    "case": "Math-79",
+    "stratum": "primary",
+    "model": "qwen2.5-coder:7b",
+    "variant": "generic",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R097",
+    "case": "Math-79",
+    "stratum": "primary",
+    "model": "qwen2.5:7b",
+    "variant": "generic",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R098",
+    "case": "Math-79",
+    "stratum": "primary",
+    "model": "qwen2.5:7b",
+    "variant": "loop_aware",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R099",
+    "case": "Lang-42",
+    "stratum": "primary",
+    "model": "qwen2.5:7b",
+    "variant": "loop_aware",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R100",
+    "case": "Lang-42",
+    "stratum": "primary",
+    "model": "qwen2.5:7b",
+    "variant": "generic",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R101",
+    "case": "Closure-131",
+    "stratum": "primary",
+    "model": "qwen2.5:7b",
+    "variant": "generic",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R102",
+    "case": "Closure-131",
+    "stratum": "primary",
+    "model": "qwen2.5:7b",
+    "variant": "loop_aware",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R103",
+    "case": "JacksonDatabind-93",
+    "stratum": "supplementary",
+    "model": "qwen2.5:7b",
+    "variant": "loop_aware",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R104",
+    "case": "JacksonDatabind-93",
+    "stratum": "supplementary",
+    "model": "qwen2.5:7b",
+    "variant": "generic",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R105",
+    "case": "Math-79",
+    "stratum": "primary",
+    "model": "qwen2.5:7b",
+    "variant": "loop_aware",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R106",
+    "case": "Math-79",
+    "stratum": "primary",
+    "model": "qwen2.5:7b",
+    "variant": "generic",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R107",
+    "case": "Compress-23",
+    "stratum": "supplementary",
+    "model": "qwen2.5:7b",
+    "variant": "generic",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R108",
+    "case": "Compress-23",
+    "stratum": "supplementary",
+    "model": "qwen2.5:7b",
+    "variant": "loop_aware",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R109",
+    "case": "JacksonDatabind-93",
+    "stratum": "supplementary",
+    "model": "qwen2.5:7b",
+    "variant": "generic",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R110",
+    "case": "JacksonDatabind-93",
+    "stratum": "supplementary",
+    "model": "qwen2.5:7b",
+    "variant": "loop_aware",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R111",
+    "case": "Closure-131",
+    "stratum": "primary",
+    "model": "qwen2.5:7b",
+    "variant": "loop_aware",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R112",
+    "case": "Closure-131",
+    "stratum": "primary",
+    "model": "qwen2.5:7b",
+    "variant": "generic",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R113",
+    "case": "Math-33",
+    "stratum": "supplementary",
+    "model": "qwen2.5:7b",
+    "variant": "loop_aware",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R114",
+    "case": "Math-33",
+    "stratum": "supplementary",
+    "model": "qwen2.5:7b",
+    "variant": "generic",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R115",
+    "case": "Closure-120",
+    "stratum": "supplementary",
+    "model": "qwen2.5:7b",
+    "variant": "generic",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R116",
+    "case": "Closure-120",
+    "stratum": "supplementary",
+    "model": "qwen2.5:7b",
+    "variant": "loop_aware",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R117",
+    "case": "Closure-120",
+    "stratum": "supplementary",
+    "model": "qwen2.5:7b",
+    "variant": "loop_aware",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R118",
+    "case": "Closure-120",
+    "stratum": "supplementary",
+    "model": "qwen2.5:7b",
+    "variant": "generic",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R119",
+    "case": "Math-79",
+    "stratum": "primary",
+    "model": "qwen2.5:7b",
+    "variant": "loop_aware",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R120",
+    "case": "Math-79",
+    "stratum": "primary",
+    "model": "qwen2.5:7b",
+    "variant": "generic",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R121",
+    "case": "Closure-131",
+    "stratum": "primary",
+    "model": "qwen2.5:7b",
+    "variant": "generic",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R122",
+    "case": "Closure-131",
+    "stratum": "primary",
+    "model": "qwen2.5:7b",
+    "variant": "loop_aware",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R123",
+    "case": "Compress-23",
+    "stratum": "supplementary",
+    "model": "qwen2.5:7b",
+    "variant": "generic",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R124",
+    "case": "Compress-23",
+    "stratum": "supplementary",
+    "model": "qwen2.5:7b",
+    "variant": "loop_aware",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R125",
+    "case": "Compress-23",
+    "stratum": "supplementary",
+    "model": "qwen2.5:7b",
+    "variant": "generic",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R126",
+    "case": "Compress-23",
+    "stratum": "supplementary",
+    "model": "qwen2.5:7b",
+    "variant": "loop_aware",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R127",
+    "case": "Lang-42",
+    "stratum": "primary",
+    "model": "qwen2.5:7b",
+    "variant": "loop_aware",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R128",
+    "case": "Lang-42",
+    "stratum": "primary",
+    "model": "qwen2.5:7b",
+    "variant": "generic",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R129",
+    "case": "Closure-120",
+    "stratum": "supplementary",
+    "model": "qwen2.5:7b",
+    "variant": "generic",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R130",
+    "case": "Closure-120",
+    "stratum": "supplementary",
+    "model": "qwen2.5:7b",
+    "variant": "loop_aware",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R131",
+    "case": "Closure-65",
+    "stratum": "primary",
+    "model": "qwen2.5:7b",
+    "variant": "generic",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R132",
+    "case": "Closure-65",
+    "stratum": "primary",
+    "model": "qwen2.5:7b",
+    "variant": "loop_aware",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R133",
+    "case": "Lang-42",
+    "stratum": "primary",
+    "model": "qwen2.5:7b",
+    "variant": "generic",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R134",
+    "case": "Lang-42",
+    "stratum": "primary",
+    "model": "qwen2.5:7b",
+    "variant": "loop_aware",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R135",
+    "case": "Math-33",
+    "stratum": "supplementary",
+    "model": "qwen2.5:7b",
+    "variant": "loop_aware",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R136",
+    "case": "Math-33",
+    "stratum": "supplementary",
+    "model": "qwen2.5:7b",
+    "variant": "generic",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R137",
+    "case": "Closure-65",
+    "stratum": "primary",
+    "model": "qwen2.5:7b",
+    "variant": "generic",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R138",
+    "case": "Closure-65",
+    "stratum": "primary",
+    "model": "qwen2.5:7b",
+    "variant": "loop_aware",
+    "repeat": 3,
+    "seed": 44
+  },
+  {
+    "trial": "R139",
+    "case": "Math-33",
+    "stratum": "supplementary",
+    "model": "qwen2.5:7b",
+    "variant": "generic",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R140",
+    "case": "Math-33",
+    "stratum": "supplementary",
+    "model": "qwen2.5:7b",
+    "variant": "loop_aware",
+    "repeat": 2,
+    "seed": 43
+  },
+  {
+    "trial": "R141",
+    "case": "Closure-65",
+    "stratum": "primary",
+    "model": "qwen2.5:7b",
+    "variant": "generic",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R142",
+    "case": "Closure-65",
+    "stratum": "primary",
+    "model": "qwen2.5:7b",
+    "variant": "loop_aware",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R143",
+    "case": "JacksonDatabind-93",
+    "stratum": "supplementary",
+    "model": "qwen2.5:7b",
+    "variant": "loop_aware",
+    "repeat": 1,
+    "seed": 42
+  },
+  {
+    "trial": "R144",
+    "case": "JacksonDatabind-93",
+    "stratum": "supplementary",
+    "model": "qwen2.5:7b",
+    "variant": "generic",
+    "repeat": 1,
+    "seed": 42
+  }
+]

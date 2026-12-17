@@ -1,0 +1,241 @@
+{
+  "phase": "20_heldout_main_experiment",
+  "design": "paired generic vs loop-aware prompts, identical buggy source and API context",
+  "selection_rule": "All eight previously validated source cases; primary loop-coverage analysis restricted to four with proven 0/1/multiple reference controls. Supplementary cases reported separately; no outcome-driven exclusions.",
+  "claim_limits": "Small selected sample, prior observed prompt exposure screened, training exposure unknown. Pilot phases not pooled with this experiment. No repaired tests in primary evaluation.",
+  "primary": [
+    "Closure-131",
+    "Closure-65",
+    "Lang-42",
+    "Math-79"
+  ],
+  "supplementary": [
+    "Closure-120",
+    "Compress-23",
+    "JacksonDatabind-93",
+    "Math-33"
+  ],
+  "models": {
+    "qwen2.5:7b": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "qwen2.5-coder:7b": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "llama3.1:8b": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e"
+  },
+  "variants": [
+    "generic",
+    "loop_aware"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "options": {
+    "temperature": 0.2,
+    "num_ctx": 8192,
+    "num_predict": 2200
+  },
+  "planned_requests": 144,
+  "order_seed": 20261216,
+  "prompt_hashes": {
+    "Closure-131__generic.txt": "e803963bdd2c0eb007f8ccc16e89e94b8b93bef49563fa4530df0fd98e517bd6",
+    "Closure-131__loop_aware.txt": "0c03cfeffba12846b1c1f845eefe25f7548d2c11b55d30cab5342cb978dca2a1",
+    "Closure-65__generic.txt": "86a109dd25731499901a6b2f199351261cbd7facb3c17312d04b51d7d6f63dda",
+    "Closure-65__loop_aware.txt": "fa54eb4a5c512b1a0e4524eb79592343bff2550188fb1e98a75a950704db2b99",
+    "Lang-42__generic.txt": "58a09303eb2ac00a25c39f400d7a1906a6ce08dd17093c5192bcb77283462a71",
+    "Lang-42__loop_aware.txt": "f820c90387bbcdd165683d596fbf585409ab5de427adaac6f55fd4f0a8dd7109",
+    "Math-79__generic.txt": "5f44de14080b8424bc1123b4b9910ee7aa1d4118167d8e279c60d99398b121b0",
+    "Math-79__loop_aware.txt": "c90f6b8201971de872db6dd70a1d98fb354068c6ceaf2d6cb9edbf28c254abe9",
+    "Closure-120__generic.txt": "072dceadd37f6bc1a5a82c43fc89a1b163fe458e3347e49ffcc50fa345859773",
+    "Closure-120__loop_aware.txt": "8d54d99c3a094f629b31ab00cba3574fc385876ee08d9953a0db993db5d682d1",
+    "Compress-23__generic.txt": "c938aaf91875a1214c9bbc3eee69d72db08d7c88b4fa8abd2fe1cf9ea67e10eb",
+    "Compress-23__loop_aware.txt": "b5f1780e9b00920fabe844a9b632ffcb358d2199c06390088b50c280614af31a",
+    "JacksonDatabind-93__generic.txt": "1abcec8beb92bfa5a3b64464ba5d526051712e9a73e2937d4b482b36c30935c9",
+    "JacksonDatabind-93__loop_aware.txt": "1c071bc4f607a78493e1e26afdffdd762711c24afb7df8d5e6c9f62f706e9a4d",
+    "Math-33__generic.txt": "9e4f0b1a3575413461d1f5162e786b4014196b5832ea8e71f3733478f76de891",
+    "Math-33__loop_aware.txt": "fefe95261787bb612035feff045d5571df6bf93f8013072296b4178a967d2a46"
+  },
+  "cases": {
+    "Closure-131": {
+      "stratum": "primary",
+      "package": "com.google.javascript.rhino",
+      "class": "com.google.javascript.rhino.TokenStream",
+      "focal_method": "isJSIdentifier",
+      "focal_declaration": "public static boolean isJSIdentifier(String s)",
+      "source_rel": "src/com/google/javascript/rhino/TokenStream.java",
+      "audit_directory": "source_audit_20261216_092140_812997",
+      "buggy_source_sha256": "c9001c268e8258e968f569b429b662628155d9bba3e22adb1d74dd92f85a3a61",
+      "fixed_source_sha256": "0a523ab61ad6770e9c3ddadadece3f696936d12f03df9d206738443de24b1ee0",
+      "buggy_loop": "for (int i = 1; i < length; i++)",
+      "fixed_loop_anchor": 199,
+      "feasible_bins": [
+        0,
+        1,
+        2
+      ],
+      "buggy_classfile_sha256": {
+        "com.google.javascript.rhino.TokenStream": "f055045dbb62c9e56ec5023119a799ad245007da3c60459bf2bca4eaa30ebec9"
+      },
+      "context_sha256": "b77a1af4169035631564ed312adff2762c0d466376701e503e5e4e55fbda52d5"
+    },
+    "Closure-65": {
+      "stratum": "primary",
+      "package": "com.google.javascript.jscomp",
+      "class": "com.google.javascript.jscomp.CodeGenerator",
+      "focal_method": "strEscape",
+      "focal_declaration": "static String strEscape(String s, char quote, String doublequoteEscape, String singlequoteEscape, String backslashEscape, CharsetEncoder outputCharsetEncoder)",
+      "source_rel": "src/com/google/javascript/jscomp/CodeGenerator.java",
+      "audit_directory": "source_audit_20261216_092027_293597",
+      "buggy_source_sha256": "8177e25a0d46bfc3c9610469d0050cab4bd3009dee9e5555ee3aa45a1f4da402",
+      "fixed_source_sha256": "48c8b635ae8e8c0c2f9ab9d7274cbb3b308d0e5ec3d3bb35020be8990f497e2d",
+      "buggy_loop": "for (int i = 0; i < s.length(); i++)",
+      "fixed_loop_anchor": 1012,
+      "feasible_bins": [
+        0,
+        1,
+        2
+      ],
+      "buggy_classfile_sha256": {
+        "com.google.javascript.jscomp.CodeGenerator": "21d3c4c6548e2c91f8f119eefccdc423da51ce142bbec6b3c7f7ef460f535f8d"
+      },
+      "context_sha256": "9c6b9beadf4b85ace48ccfe1d3b4156bfa5c9c877cdcba62704c5c534d962b64"
+    },
+    "Lang-42": {
+      "stratum": "primary",
+      "package": "org.apache.commons.lang",
+      "class": "org.apache.commons.lang.Entities",
+      "focal_method": "escape",
+      "focal_declaration": "public void escape(Writer writer, String str) throws IOException",
+      "source_rel": "src/java/org/apache/commons/lang/Entities.java",
+      "audit_directory": "source_audit_20261216_092027_293597",
+      "buggy_source_sha256": "36ac6de8e38533f451fb629ec97c5299f0d658c0b49ae5a92551565e32e2cfa4",
+      "fixed_source_sha256": "84861b65cff4516c336c2bbcdb4870b1762945080f090f16759abd15edbe29c3",
+      "buggy_loop": "for (int i = 0; i < len; i++)",
+      "fixed_loop_anchor": 827,
+      "feasible_bins": [
+        0,
+        1,
+        2
+      ],
+      "buggy_classfile_sha256": {
+        "org.apache.commons.lang.Entities": "870f1860e2d5ab7d313d0fa50e5a6af55c950d91b11fb35e863bc2d2553370ff"
+      },
+      "context_sha256": "80ecd1763bf6d0f79664a25c52359c6326900537ea775fe348bec312d8941241"
+    },
+    "Math-79": {
+      "stratum": "primary",
+      "package": "org.apache.commons.math.util",
+      "class": "org.apache.commons.math.util.MathUtils",
+      "focal_method": "distance",
+      "focal_declaration": "public static double distance(int[] p1, int[] p2)",
+      "source_rel": "src/main/java/org/apache/commons/math/util/MathUtils.java",
+      "audit_directory": "source_audit_20261216_092100_927324",
+      "buggy_source_sha256": "b8dd67b68672f5112f8004ea03353f90a0e55e983762f8ad8b7ccab0f26df463",
+      "fixed_source_sha256": "5c62a3b0f4615d0306e810fc54a4fe90669c83082abee232143dfa464d2f111c",
+      "buggy_loop": "for (int i = 0; i < p1.length; i++)",
+      "fixed_loop_anchor": 1625,
+      "feasible_bins": [
+        0,
+        1,
+        2
+      ],
+      "buggy_classfile_sha256": {
+        "org.apache.commons.math.util.MathUtils": "545539fe4d41c7f4427ebdaaf5436f688b9bbe08587c96cbd5db0ed6fc0bbf59"
+      },
+      "context_sha256": "a65b61bf8449db31bd46300f0b6b51380023f9a16e62ebf3247a68bdd89af48a"
+    },
+    "Closure-120": {
+      "stratum": "supplementary",
+      "package": "com.google.javascript.jscomp",
+      "class": "com.google.javascript.jscomp.ReferenceCollectingCallback$ReferenceCollection",
+      "focal_method": "isAssignedOnceInLifetime",
+      "focal_declaration": "boolean isAssignedOnceInLifetime()",
+      "source_rel": "src/com/google/javascript/jscomp/ReferenceCollectingCallback.java",
+      "audit_directory": "source_audit_20261216_092100_927324",
+      "buggy_source_sha256": "76ecbdae084ad5c5d97727d51145066302ff8a074b60e0148a12c7b60bddfa6a",
+      "fixed_source_sha256": "e3806d7c7cfdb881f26d5b4c390b7b78cfc4226b17499b8bb61c984e4e76386c",
+      "buggy_loop": "for (BasicBlock block = ref.getBasicBlock(); block != null; block = block.getParent())",
+      "fixed_loop_anchor": 428,
+      "feasible_bins": null,
+      "buggy_classfile_sha256": {
+        "com.google.javascript.jscomp.ReferenceCollectingCallback$ReferenceCollection": "9c0cd39f1a45e71ed727937933ba17ff87f571916f24f06bc3294a324fdc336a",
+        "com.google.javascript.jscomp.ReferenceCollectingCallback$Reference": "294abb29860450bc5d2da7694bb36759bbb2a0158b18c433dc155b9d5f1426a5",
+        "com.google.javascript.jscomp.ReferenceCollectingCallback$BasicBlock": "481eaf826e56f62be3a297dcdcc5ccadd7a495d0064e07108ea3abd8f010967b",
+        "com.google.javascript.jscomp.Scope": "dc13c5d9a3467ce1abd7ba169805f5a65e2f8a88f3b90a6d4a934511e6d78393",
+        "com.google.javascript.rhino.Node": "b37adc7d95a27a9edcc24c06d5bbd65819e479ab5d712f4789a03305814850d5"
+      },
+      "context_sha256": "75835aa2806b6c17b00daaa074ace593030e759c35d13d04a619945d280d89e2"
+    },
+    "Compress-23": {
+      "stratum": "supplementary",
+      "package": "org.apache.commons.compress.archivers.sevenz",
+      "class": "org.apache.commons.compress.archivers.sevenz.Coders$LZMADecoder",
+      "focal_method": "decode",
+      "focal_declaration": "@Override InputStream decode(final InputStream in, final Coder coder, byte[] password) throws IOException",
+      "source_rel": "src/main/java/org/apache/commons/compress/archivers/sevenz/Coders.java",
+      "audit_directory": "source_audit_20261216_074202_476567",
+      "buggy_source_sha256": "b7788d85cb6d0e67ce5a67044458302427d5986809846c8571e9c1c5eab0a0be",
+      "fixed_source_sha256": "3f61e63fdf753cc884ab248a35b0ff76feca498fda93a32968b50835493d1e49",
+      "buggy_loop": "for (int i = 1; i < 4; i++)",
+      "fixed_loop_anchor": 111,
+      "feasible_bins": null,
+      "buggy_classfile_sha256": {
+        "org.apache.commons.compress.archivers.sevenz.Coders$LZMADecoder": "f33889c789f0724c94119416503de17449db175ad123d191a0183a7ab6792532",
+        "org.apache.commons.compress.archivers.sevenz.Coder": "583300e6229f9204b7921709342d06173132cbbc6e061cc994a7eacd1b6d4a34",
+        "org.apache.commons.compress.archivers.sevenz.Coders": "ef50a694ccd425df720bbf7ba11752b82b5a4f43c91af8da2943fd36b186f0c4"
+      },
+      "context_sha256": "ed6124d36b13dd00607a158193e6d7a78b681f4da99d17c81d45a89c56c581f3"
+    },
+    "JacksonDatabind-93": {
+      "stratum": "supplementary",
+      "package": "com.fasterxml.jackson.databind.jsontype.impl",
+      "class": "com.fasterxml.jackson.databind.jsontype.impl.SubTypeValidator",
+      "focal_method": "validateSubType",
+      "focal_declaration": "public void validateSubType(DeserializationContext ctxt, JavaType type) throws JsonMappingException",
+      "source_rel": "src/main/java/com/fasterxml/jackson/databind/jsontype/impl/SubTypeValidator.java",
+      "audit_directory": "source_audit_20261216_074202_476567",
+      "buggy_source_sha256": "c95ecd6290af947a20345ff9fc1bbf7ce5def3eb6716463a6929149a8bc57ca8",
+      "fixed_source_sha256": "01e668a1e4e4045539b0be77816bb127893814f59b55d9a3742358250f05d1d7",
+      "buggy_loop": "for (Class<?> cls = raw; cls != Object.class; cls = cls.getSuperclass())",
+      "fixed_loop_anchor": 84,
+      "feasible_bins": null,
+      "buggy_classfile_sha256": {
+        "com.fasterxml.jackson.databind.jsontype.impl.SubTypeValidator": "0f37cd0c5f48e37db26076d63a8cdcee03153e29b28f550fc32669b30e0348d1",
+        "com.fasterxml.jackson.databind.type.TypeFactory": "e92bde75096482119c839e3cf103a87f222a0f69eef2e8b062b021354d085594",
+        "com.fasterxml.jackson.databind.JavaType": "401980a45c0ba1773d93c99e198a87c4874cd2188746a30c7d1244c36adca2c5",
+        "com.fasterxml.jackson.databind.DeserializationContext": "e8f10ba53a8f162ef0b7f5655ad794b56eb64695fbb8fe2f832c8285b0d604f4"
+      },
+      "context_sha256": "3136c279ca8ec1fd7d2bde9fe84d354d7256bed9c0dce129938fba67b902e2a6"
+    },
+    "Math-33": {
+      "stratum": "supplementary",
+      "package": "org.apache.commons.math3.optimization.linear",
+      "class": "org.apache.commons.math3.optimization.linear.SimplexTableau",
+      "focal_method": "dropPhase1Objective",
+      "focal_declaration": "protected void dropPhase1Objective()",
+      "source_rel": "src/main/java/org/apache/commons/math3/optimization/linear/SimplexTableau.java",
+      "audit_directory": "source_audit_20261216_092003_576529",
+      "buggy_source_sha256": "38bb9f641ba707dbf8037d6cb0a2d0e65aa8b7b4cd3c25b5184682e419fdaa9e",
+      "fixed_source_sha256": "6b21f24d08ccf606154bcbb07ba88049c4c5003530130b3baf649406f608e9a3",
+      "buggy_loop": "for (int i = getNumObjectiveFunctions(); i < getArtificialVariableOffset(); i++)",
+      "fixed_loop_anchor": 336,
+      "feasible_bins": null,
+      "buggy_classfile_sha256": {
+        "org.apache.commons.math3.optimization.linear.SimplexTableau": "cba2f32fa80380eaf5e10d617446b5ddd42a096d40b0c48065ebb034833476ab",
+        "org.apache.commons.math3.optimization.linear.LinearObjectiveFunction": "89c58cc7991540726222bb24fe7b0248e5c3683bb65fb804a5ca8931bc3b476a",
+        "org.apache.commons.math3.optimization.linear.LinearConstraint": "610bcd4749f98663f253b975b9a417d2f5899bfb1a31562b05bd91ee2a636984",
+        "org.apache.commons.math3.optimization.linear.Relationship": "4383eb55521882eb116466fa54df166a75c89a90d1b2a44589391bc456485c03",
+        "org.apache.commons.math3.optimization.GoalType": "e69efa713a3d92ebac2aacacfa8722118024cd4767fc33d2ef935cdad1073aa6"
+      },
+      "context_sha256": "7d001a2454361f406581bd5cd69627a71e0f02b5329bfd8c59ea6d5143cbd548"
+    }
+  },
+  "validation_archive_sha256": "1e57d9fa2c8f14461195f305399fe133442680cacc61a34adcdc0c68a6039c26",
+  "probe_archive_sha256": "0b6d309bed437875f326ea33ef1a9b05ef71639b5929479c1d73a72229ce8f96",
+  "analysis_plan": {
+    "primary_loop_coverage": "fixed selected loop, distinct feasible bins hit / 3; report conditional on measurement with eligibility counts, plus paired measured comparison",
+    "bug_detection": "same unmodified test passes fixed, fails buggy, then review failure cause against patch; report planned-denominator and fixed-pass denominator separately for each stratum",
+    "compile_and_pass": "all planned requests denominators including format/API failures",
+    "line_branch": "class/focal metrics when available, measured eligibility reported separately",
+    "statistics": "descriptive case/model/variant and matched paired differences; no population superiority claim from small selected sample"
+  }
+}

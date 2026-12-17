@@ -1,0 +1,166 @@
+{
+  "planned": 144,
+  "review_dispositions": {
+    "APPROVED_FOR_ISOLATED_EVALUATION": 121,
+    "PRESERVE_FORMAT_FAILURE": 22,
+    "EXCLUDE_REFLECTION": 1
+  },
+  "fixed_status": {
+    "FAIL": 38,
+    "COMPILE_FAILED": 77,
+    "NOT_RUN": 23,
+    "PASS": 6
+  },
+  "buggy_status": {
+    "FAIL": 39,
+    "COMPILE_FAILED": 77,
+    "NOT_RUN": 23,
+    "PASS": 5
+  },
+  "classifications": {
+    "BOTH_FAIL_REVIEW": 38,
+    "NOT_EVALUABLE": 77,
+    "NOT_EVALUATED_FORMAT": 22,
+    "NO_DIFFERENTIAL_FAILURE": 5,
+    "NOT_EVALUATED_REFLECTION": 1,
+    "DIFFERENTIAL_FAILURE_REVIEW_CAUSE": 1
+  },
+  "differential_candidates": [
+    "R134"
+  ],
+  "groups": {
+    "primary | llama3.1:8b | loop_aware": {
+      "planned": 12,
+      "fixed_compiled": 6,
+      "fixed_pass": 0,
+      "differential_candidates": 0,
+      "classifications": {
+        "BOTH_FAIL_REVIEW": 6,
+        "NOT_EVALUABLE": 6
+      }
+    },
+    "primary | llama3.1:8b | generic": {
+      "planned": 12,
+      "fixed_compiled": 7,
+      "fixed_pass": 0,
+      "differential_candidates": 0,
+      "classifications": {
+        "BOTH_FAIL_REVIEW": 7,
+        "NOT_EVALUABLE": 5
+      }
+    },
+    "supplementary | llama3.1:8b | loop_aware": {
+      "planned": 12,
+      "fixed_compiled": 1,
+      "fixed_pass": 0,
+      "differential_candidates": 0,
+      "classifications": {
+        "NOT_EVALUABLE": 10,
+        "BOTH_FAIL_REVIEW": 1,
+        "NOT_EVALUATED_FORMAT": 1
+      }
+    },
+    "supplementary | llama3.1:8b | generic": {
+      "planned": 12,
+      "fixed_compiled": 0,
+      "fixed_pass": 0,
+      "differential_candidates": 0,
+      "classifications": {
+        "NOT_EVALUATED_FORMAT": 5,
+        "NOT_EVALUABLE": 7
+      }
+    },
+    "primary | qwen2.5-coder:7b | loop_aware": {
+      "planned": 12,
+      "fixed_compiled": 7,
+      "fixed_pass": 0,
+      "differential_candidates": 0,
+      "classifications": {
+        "BOTH_FAIL_REVIEW": 7,
+        "NOT_EVALUATED_FORMAT": 1,
+        "NOT_EVALUABLE": 4
+      }
+    },
+    "primary | qwen2.5-coder:7b | generic": {
+      "planned": 12,
+      "fixed_compiled": 8,
+      "fixed_pass": 2,
+      "differential_candidates": 0,
+      "classifications": {
+        "BOTH_FAIL_REVIEW": 6,
+        "NO_DIFFERENTIAL_FAILURE": 2,
+        "NOT_EVALUABLE": 2,
+        "NOT_EVALUATED_FORMAT": 2
+      }
+    },
+    "supplementary | qwen2.5-coder:7b | loop_aware": {
+      "planned": 12,
+      "fixed_compiled": 0,
+      "fixed_pass": 0,
+      "differential_candidates": 0,
+      "classifications": {
+        "NOT_EVALUABLE": 10,
+        "NOT_EVALUATED_FORMAT": 1,
+        "NOT_EVALUATED_REFLECTION": 1
+      }
+    },
+    "supplementary | qwen2.5-coder:7b | generic": {
+      "planned": 12,
+      "fixed_compiled": 1,
+      "fixed_pass": 0,
+      "differential_candidates": 0,
+      "classifications": {
+        "NOT_EVALUABLE": 10,
+        "NOT_EVALUATED_FORMAT": 1,
+        "BOTH_FAIL_REVIEW": 1
+      }
+    },
+    "primary | qwen2.5:7b | generic": {
+      "planned": 12,
+      "fixed_compiled": 6,
+      "fixed_pass": 2,
+      "differential_candidates": 0,
+      "classifications": {
+        "BOTH_FAIL_REVIEW": 4,
+        "NOT_EVALUABLE": 4,
+        "NO_DIFFERENTIAL_FAILURE": 2,
+        "NOT_EVALUATED_FORMAT": 2
+      }
+    },
+    "primary | qwen2.5:7b | loop_aware": {
+      "planned": 12,
+      "fixed_compiled": 7,
+      "fixed_pass": 2,
+      "differential_candidates": 1,
+      "classifications": {
+        "BOTH_FAIL_REVIEW": 5,
+        "NOT_EVALUABLE": 3,
+        "NO_DIFFERENTIAL_FAILURE": 1,
+        "NOT_EVALUATED_FORMAT": 2,
+        "DIFFERENTIAL_FAILURE_REVIEW_CAUSE": 1
+      }
+    },
+    "supplementary | qwen2.5:7b | loop_aware": {
+      "planned": 12,
+      "fixed_compiled": 1,
+      "fixed_pass": 0,
+      "differential_candidates": 0,
+      "classifications": {
+        "NOT_EVALUATED_FORMAT": 3,
+        "NOT_EVALUABLE": 8,
+        "BOTH_FAIL_REVIEW": 1
+      }
+    },
+    "supplementary | qwen2.5:7b | generic": {
+      "planned": 12,
+      "fixed_compiled": 0,
+      "fixed_pass": 0,
+      "differential_candidates": 0,
+      "classifications": {
+        "NOT_EVALUATED_FORMAT": 4,
+        "NOT_EVALUABLE": 8
+      }
+    }
+  },
+  "limitations": "Differential failures are candidates pending causal patch/failure review. No line, branch or loop-iteration coverage measured here. All 144 planned rows retained. No repairs or model inference."
+}

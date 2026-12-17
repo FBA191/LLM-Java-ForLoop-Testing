@@ -1,0 +1,114 @@
+Generate Java unit tests for the focal method below. Use only the supplied production-code context, the Java standard library, and the accessible API signatures of this version. Infer expected externally observable behavior from the method's contract and surrounding source. Exercise representative normal and boundary inputs, plus exceptional inputs only where appropriate. Write meaningful assertions that could reveal incorrect behavior, not assertions that merely reproduce arbitrary implementation details.
+
+Return exactly one Java source file, with the required package, containing public class GeneratedLoopTest extending junit.framework.TestCase. Use public void test...() methods, JUnit 3 assertions, valid Java 11 syntax, and imports that match this version. Make tests deterministic and self-contained. Do not use reflection, private members, external files, network access, subprocesses, native code, sleeps, environment modification, or test dependencies beyond JUnit and the production API. In-memory strings, arrays and streams are allowed. Do not modify production code. Return only the Java source code (a single Java code fence is acceptable).
+
+Additionally, design tests specifically around the selected conventional for-loop in the focal method. When feasible, exercise zero iterations (distinguish bypass of the whole loop from zero body executions), exactly one iteration, and multiple iterations. Consider initialization, continuation conditions, updates, boundary values, early exits and values processed inside the loop. Use observable assertions to check correctness of the behavior produced by these paths. Do not invent infeasible iteration counts or rely on implementation edits to measure them.
+Selected loop header (from the supplied method): for (int i = 0; i < s.length(); i++)
+
+Required package: com.google.javascript.jscomp
+Focal class: com.google.javascript.jscomp.CodeGenerator
+Focal method: strEscape
+
+PRODUCTION SOURCE (focal method)
+/** Helper to escape javascript string as well as regular expression */
+  static String strEscape(String s, char quote,
+                          String doublequoteEscape,
+                          String singlequoteEscape,
+                          String backslashEscape,
+                          CharsetEncoder outputCharsetEncoder) {
+    StringBuilder sb = new StringBuilder(s.length() + 2);
+    sb.append(quote);
+    for (int i = 0; i < s.length(); i++) {
+      char c = s.charAt(i);
+      switch (c) {
+        case '\0': sb.append("\\0"); break;
+        case '\n': sb.append("\\n"); break;
+        case '\r': sb.append("\\r"); break;
+        case '\t': sb.append("\\t"); break;
+        case '\\': sb.append(backslashEscape); break;
+        case '\"': sb.append(doublequoteEscape); break;
+        case '\'': sb.append(singlequoteEscape); break;
+        case '>':                       // Break --> into --\> or ]]> into ]]\>
+          if (i >= 2 &&
+              ((s.charAt(i - 1) == '-' && s.charAt(i - 2) == '-') ||
+               (s.charAt(i - 1) == ']' && s.charAt(i - 2) == ']'))) {
+            sb.append("\\>");
+          } else {
+            sb.append(c);
+          }
+          break;
+        case '<':
+          // Break </script into <\/script
+          final String END_SCRIPT = "/script";
+
+          // Break <!-- into <\!--
+          final String START_COMMENT = "!--";
+
+          if (s.regionMatches(true, i + 1, END_SCRIPT, 0,
+                              END_SCRIPT.length())) {
+            sb.append("<\\");
+          } else if (s.regionMatches(false, i + 1, START_COMMENT, 0,
+                                     START_COMMENT.length())) {
+            sb.append("<\\");
+          } else {
+            sb.append(c);
+          }
+          break;
+        default:
+          // If we're given an outputCharsetEncoder, then check if the
+          //  character can be represented in this character set.
+          if (outputCharsetEncoder != null) {
+            if (outputCharsetEncoder.canEncode(c)) {
+              sb.append(c);
+            } else {
+              // Unicode-escape the character.
+              appendHexJavaScriptRepresentation(sb, c);
+            }
+          } else {
+            // No charsetEncoder provided - pass straight latin characters
+            // through, and escape the rest.  Doing the explicit character
+            // check is measurably faster than using the CharsetEncoder.
+            if (c > 0x1f && c < 0x7f) {
+              sb.append(c);
+            } else {
+              // Other characters can be misinterpreted by some js parsers,
+              // or perhaps mangled by proxies along the way,
+              // so we play it safe and unicode escape them.
+              appendHexJavaScriptRepresentation(sb, c);
+            }
+          }
+      }
+    }
+    sb.append(quote);
+    return sb.toString();
+  }
+
+
+ACCESSIBLE PRODUCTION API DECLARATIONS (same version)
+Compiled from "CodeGenerator.java"
+class com.google.javascript.jscomp.CodeGenerator {
+  com.google.javascript.jscomp.CodeGenerator(com.google.javascript.jscomp.CodeConsumer, java.nio.charset.Charset);
+  com.google.javascript.jscomp.CodeGenerator(com.google.javascript.jscomp.CodeConsumer);
+  public void tagAsStrict();
+  void add(java.lang.String);
+  void add(com.google.javascript.rhino.Node);
+  void add(com.google.javascript.rhino.Node, com.google.javascript.jscomp.CodeGenerator$Context);
+  static boolean isSimpleNumber(java.lang.String);
+  static double getSimpleNumber(java.lang.String);
+  void addLeftExpr(com.google.javascript.rhino.Node, int, com.google.javascript.jscomp.CodeGenerator$Context);
+  void addExpr(com.google.javascript.rhino.Node, int);
+  void addList(com.google.javascript.rhino.Node);
+  void addList(com.google.javascript.rhino.Node, boolean);
+  void addList(com.google.javascript.rhino.Node, boolean, com.google.javascript.jscomp.CodeGenerator$Context);
+  void addArrayList(com.google.javascript.rhino.Node);
+  void addCaseBody(com.google.javascript.rhino.Node);
+  void addAllSiblings(com.google.javascript.rhino.Node);
+  void addJsString(java.lang.String);
+  java.lang.String jsString(java.lang.String);
+  static java.lang.String regexpEscape(java.lang.String, java.nio.charset.CharsetEncoder);
+  static java.lang.String escapeToDoubleQuotedJsString(java.lang.String);
+  static java.lang.String regexpEscape(java.lang.String);
+  static java.lang.String strEscape(java.lang.String, char, java.lang.String, java.lang.String, java.lang.String, java.nio.charset.CharsetEncoder);
+  static java.lang.String identifierEscape(java.lang.String);
+  static {};
+}

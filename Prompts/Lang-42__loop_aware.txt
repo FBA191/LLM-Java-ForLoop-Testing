@@ -1,0 +1,72 @@
+Generate Java unit tests for the focal method below. Use only the supplied production-code context, the Java standard library, and the accessible API signatures of this version. Infer expected externally observable behavior from the method's contract and surrounding source. Exercise representative normal and boundary inputs, plus exceptional inputs only where appropriate. Write meaningful assertions that could reveal incorrect behavior, not assertions that merely reproduce arbitrary implementation details.
+
+Return exactly one Java source file, with the required package, containing public class GeneratedLoopTest extending junit.framework.TestCase. Use public void test...() methods, JUnit 3 assertions, valid Java 11 syntax, and imports that match this version. Make tests deterministic and self-contained. Do not use reflection, private members, external files, network access, subprocesses, native code, sleeps, environment modification, or test dependencies beyond JUnit and the production API. In-memory strings, arrays and streams are allowed. Do not modify production code. Return only the Java source code (a single Java code fence is acceptable).
+
+Additionally, design tests specifically around the selected conventional for-loop in the focal method. When feasible, exercise zero iterations (distinguish bypass of the whole loop from zero body executions), exactly one iteration, and multiple iterations. Consider initialization, continuation conditions, updates, boundary values, early exits and values processed inside the loop. Use observable assertions to check correctness of the behavior produced by these paths. Do not invent infeasible iteration counts or rely on implementation edits to measure them.
+Selected loop header (from the supplied method): for (int i = 0; i < len; i++)
+
+Required package: org.apache.commons.lang
+Focal class: org.apache.commons.lang.Entities
+Focal method: escape
+
+PRODUCTION SOURCE (focal method)
+/**
+     * <p>
+     * Escapes the characters in the <code>String</code> passed and writes the result to the <code>Writer</code>
+     * passed.
+     * </p>
+     * 
+     * @param writer
+     *            The <code>Writer</code> to write the results of the escaping to. Assumed to be a non-null value.
+     * @param str
+     *            The <code>String</code> to escape. Assumed to be a non-null value.
+     * @throws IOException
+     *             when <code>Writer</code> passed throws the exception from calls to the {@link Writer#write(int)}
+     *             methods.
+     * 
+     * @see #escape(String)
+     * @see Writer
+     */
+    public void escape(Writer writer, String str) throws IOException {
+        int len = str.length();
+        for (int i = 0; i < len; i++) {
+            char c = str.charAt(i);
+            String entityName = this.entityName(c);
+            if (entityName == null) {
+                if (c > 0x7F) {
+                    writer.write("&#");
+                    writer.write(Integer.toString(c, 10));
+                    writer.write(';');
+                } else {
+                    writer.write(c);
+                }
+            } else {
+                writer.write('&');
+                writer.write(entityName);
+                writer.write(';');
+            }
+        }
+    }
+
+
+ACCESSIBLE PRODUCTION API DECLARATIONS (same version)
+Compiled from "Entities.java"
+class org.apache.commons.lang.Entities {
+  static final java.lang.String[][] ISO8859_1_ARRAY;
+  static final java.lang.String[][] HTML40_ARRAY;
+  public static final org.apache.commons.lang.Entities XML;
+  public static final org.apache.commons.lang.Entities HTML32;
+  public static final org.apache.commons.lang.Entities HTML40;
+  org.apache.commons.lang.Entities$EntityMap map;
+  org.apache.commons.lang.Entities();
+  static void fillWithHtml40Entities(org.apache.commons.lang.Entities);
+  public void addEntities(java.lang.String[][]);
+  public void addEntity(java.lang.String, int);
+  public java.lang.String entityName(int);
+  public int entityValue(java.lang.String);
+  public java.lang.String escape(java.lang.String);
+  public void escape(java.io.Writer, java.lang.String) throws java.io.IOException;
+  public java.lang.String unescape(java.lang.String);
+  public void unescape(java.io.Writer, java.lang.String) throws java.io.IOException;
+  static {};
+}

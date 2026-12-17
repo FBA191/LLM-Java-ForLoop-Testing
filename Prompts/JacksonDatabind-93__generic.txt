@@ -1,0 +1,115 @@
+Generate Java unit tests for the focal method below. Use only the supplied production-code context, the Java standard library, and the accessible API signatures of this version. Infer expected externally observable behavior from the method's contract and surrounding source. Exercise representative normal and boundary inputs, plus exceptional inputs only where appropriate. Write meaningful assertions that could reveal incorrect behavior, not assertions that merely reproduce arbitrary implementation details.
+
+Return exactly one Java source file, with the required package, containing public class GeneratedLoopTest extending junit.framework.TestCase. Use public void test...() methods, JUnit 3 assertions, valid Java 11 syntax, and imports that match this version. Make tests deterministic and self-contained. Do not use reflection, private members, external files, network access, subprocesses, native code, sleeps, environment modification, or test dependencies beyond JUnit and the production API. In-memory strings, arrays and streams are allowed. Do not modify production code. Return only the Java source code (a single Java code fence is acceptable).
+
+Required package: com.fasterxml.jackson.databind.jsontype.impl
+Focal class: com.fasterxml.jackson.databind.jsontype.impl.SubTypeValidator
+Focal method: validateSubType
+
+PRODUCTION SOURCE (focal method)
+    public void validateSubType(DeserializationContext ctxt, JavaType type) throws JsonMappingException
+    {
+        // There are certain nasty classes that could cause problems, mostly
+        // via default typing -- catch them here.
+        final Class<?> raw = type.getRawClass();
+        String full = raw.getName();
+
+        main_check:
+        do {
+            if (_cfgIllegalClassNames.contains(full)) {
+                break;
+            }
+
+            // 18-Dec-2017, tatu: As per [databind#1855], need bit more sophisticated handling
+            //    for some Spring framework types
+            // 05-Jan-2017, tatu: ... also, only applies to classes, not interfaces
+            if (full.startsWith(PREFIX_STRING)) {
+                for (Class<?> cls = raw; cls != Object.class; cls = cls.getSuperclass()) {
+                    String name = cls.getSimpleName();
+                    // looking for "AbstractBeanFactoryPointcutAdvisor" but no point to allow any is there?
+                    if ("AbstractPointcutAdvisor".equals(name)
+                            // ditto  for "FileSystemXmlApplicationContext": block all ApplicationContexts
+                            || "AbstractApplicationContext".equals(name)) {
+                        break main_check;
+                    }
+                }
+            }
+            return;
+        } while (false);
+
+        throw JsonMappingException.from(ctxt,
+                String.format("Illegal type (%s) to deserialize: prevented for security reasons", full));
+    }
+
+
+ACCESSIBLE PRODUCTION API DECLARATIONS (same version)
+Compiled from "SubTypeValidator.java"
+public class com.fasterxml.jackson.databind.jsontype.impl.SubTypeValidator {
+  protected static final java.lang.String PREFIX_STRING;
+  protected static final java.util.Set<java.lang.String> DEFAULT_NO_DESER_CLASS_NAMES;
+  protected java.util.Set<java.lang.String> _cfgIllegalClassNames;
+  protected com.fasterxml.jackson.databind.jsontype.impl.SubTypeValidator();
+  public static com.fasterxml.jackson.databind.jsontype.impl.SubTypeValidator instance();
+  public void validateSubType(com.fasterxml.jackson.databind.DeserializationContext, com.fasterxml.jackson.databind.JavaType) throws com.fasterxml.jackson.databind.JsonMappingException;
+  static {};
+}
+
+Compiled from "TypeFactory.java"
+public final class com.fasterxml.jackson.databind.type.TypeFactory implements java.io.Serializable {
+  protected static final com.fasterxml.jackson.databind.type.TypeFactory instance;
+  protected static final com.fasterxml.jackson.databind.type.TypeBindings EMPTY_BINDINGS;
+  protected static final com.fasterxml.jackson.databind.type.SimpleType CORE_TYPE_BOOL;
+  protected static final com.fasterxml.jackson.databind.type.SimpleType CORE_TYPE_INT;
+  protected static final com.fasterxml.jackson.databind.type.SimpleType CORE_TYPE_LONG;
+  protected static final com.fasterxml.jackson.databind.type.SimpleType CORE_TYPE_STRING;
+  protected static final com.fasterxml.jackson.databind.type.SimpleType CORE_TYPE_OBJECT;
+  protected static final com.fasterxml.jackson.databind.type.SimpleType CORE_TYPE_COMPARABLE;
+  protected static final com.fasterxml.jackson.databind.type.SimpleType CORE_TYPE_ENUM;
+  protected static final com.fasterxml.jackson.databind.type.SimpleType CORE_TYPE_CLASS;
+  protected final com.fasterxml.jackson.databind.util.LRUMap<java.lang.Object, com.fasterxml.jackson.databind.JavaType> _typeCache;
+  protected final com.fasterxml.jackson.databind.type.TypeModifier[] _modifiers;
+  protected final com.fasterxml.jackson.databind.type.TypeParser _parser;
+  protected final java.lang.ClassLoader _classLoader;
+  protected com.fasterxml.jackson.databind.type.TypeFactory(com.fasterxml.jackson.databind.util.LRUMap<java.lang.Object, com.fasterxml.jackson.databind.JavaType>);
+  static {};
+}
+[Other declarations omitted for context limit.]
+
+Compiled from "JavaType.java"
+public abstract class com.fasterxml.jackson.databind.JavaType extends com.fasterxml.jackson.core.type.ResolvedType implements java.io.Serializable,java.lang.reflect.Type {
+  protected final java.lang.Class<?> _class;
+  protected final int _hash;
+  protected final java.lang.Object _valueHandler;
+  protected final java.lang.Object _typeHandler;
+  protected final boolean _asStatic;
+  protected com.fasterxml.jackson.databind.JavaType(java.lang.Class<?>, int, java.lang.Object, java.lang.Object, boolean);
+  protected com.fasterxml.jackson.databind.JavaType(com.fasterxml.jackson.databind.JavaType);
+  public abstract com.fasterxml.jackson.databind.JavaType withTypeHandler(java.lang.Object);
+  public abstract com.fasterxml.jackson.databind.JavaType withContentTypeHandler(java.lang.Object);
+  public abstract com.fasterxml.jackson.databind.JavaType withValueHandler(java.lang.Object);
+  public abstract com.fasterxml.jackson.databind.JavaType withContentValueHandler(java.lang.Object);
+  public com.fasterxml.jackson.databind.JavaType withHandlersFrom(com.fasterxml.jackson.databind.JavaType);
+  public abstract com.fasterxml.jackson.databind.JavaType withContentType(com.fasterxml.jackson.databind.JavaType);
+  public abstract com.fasterxml.jackson.databind.JavaType withStaticTyping();
+  public abstract com.fasterxml.jackson.databind.JavaType refine(java.lang.Class<?>, com.fasterxml.jackson.databind.type.TypeBindings, com.fasterxml.jackson.databind.JavaType, com.fasterxml.jackson.databind.JavaType[]);
+}
+[Other declarations omitted for context limit.]
+
+Compiled from "DeserializationContext.java"
+public abstract class com.fasterxml.jackson.databind.DeserializationContext extends com.fasterxml.jackson.databind.DatabindContext implements java.io.Serializable {
+  protected final com.fasterxml.jackson.databind.deser.DeserializerCache _cache;
+  protected final com.fasterxml.jackson.databind.deser.DeserializerFactory _factory;
+  protected final com.fasterxml.jackson.databind.DeserializationConfig _config;
+  protected final int _featureFlags;
+  protected final java.lang.Class<?> _view;
+  protected transient com.fasterxml.jackson.core.JsonParser _parser;
+  protected final com.fasterxml.jackson.databind.InjectableValues _injectableValues;
+  protected transient com.fasterxml.jackson.databind.util.ArrayBuilders _arrayBuilders;
+  protected transient com.fasterxml.jackson.databind.util.ObjectBuffer _objectBuffer;
+  protected transient java.text.DateFormat _dateFormat;
+  protected transient com.fasterxml.jackson.databind.cfg.ContextAttributes _attributes;
+  protected com.fasterxml.jackson.databind.util.LinkedNode<com.fasterxml.jackson.databind.JavaType> _currentType;
+  protected com.fasterxml.jackson.databind.DeserializationContext(com.fasterxml.jackson.databind.deser.DeserializerFactory);
+  protected com.fasterxml.jackson.databind.DeserializationContext(com.fasterxml.jackson.databind.deser.DeserializerFactory, com.fasterxml.jackson.databind.deser.DeserializerCache);
+  protected com.fasterxml.jackson.databind.DeserializationContext(com.fasterxml.jackson.databind.DeserializationContext);
+[Other declarations omitted for context limit.]

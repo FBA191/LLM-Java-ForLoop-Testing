@@ -1,0 +1,78 @@
+{
+  "evaluation_archive_sha256": "19fb24efb619ad8787b8d5b56bcdda88a4cce99d5cf5cfd93a88cfc16dc3aeda",
+  "probe_archive_sha256": "0b6d309bed437875f326ea33ef1a9b05ef71639b5929479c1d73a72229ce8f96",
+  "coverage_runner_sha256": "951cef46c0f82882a17ea1b72f16fd8f808443c57d7ba944a3dbcb8270aab986",
+  "agent_sha256": "115e8e6e6593ca3a9892dfef695df4d487c706e59e71e64dc0ab95716ee02622",
+  "cli_sha256": "594c01125b84864a7fc5a9efab19b71b7de36b27346863f6d7cd0cd45400ceb0",
+  "focal_method_descriptors": {
+    "Closure-131": [
+      "com/google/javascript/rhino/TokenStream",
+      "isJSIdentifier",
+      "(Ljava/lang/String;)Z"
+    ],
+    "Closure-65": [
+      "com/google/javascript/jscomp/CodeGenerator",
+      "strEscape",
+      "(Ljava/lang/String;CLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/nio/charset/CharsetEncoder;)Ljava/lang/String;"
+    ],
+    "Lang-42": [
+      "org/apache/commons/lang/Entities",
+      "escape",
+      "(Ljava/io/Writer;Ljava/lang/String;)V"
+    ],
+    "Math-79": [
+      "org/apache/commons/math/util/MathUtils",
+      "distance",
+      "([I[I)D"
+    ],
+    "Closure-120": [
+      "com/google/javascript/jscomp/ReferenceCollectingCallback$ReferenceCollection",
+      "isAssignedOnceInLifetime",
+      "()Z"
+    ],
+    "Compress-23": [
+      "org/apache/commons/compress/archivers/sevenz/Coders$LZMADecoder",
+      "decode",
+      "(Ljava/io/InputStream;Lorg/apache/commons/compress/archivers/sevenz/Coder;[B)Ljava/io/InputStream;"
+    ],
+    "JacksonDatabind-93": [
+      "com/fasterxml/jackson/databind/jsontype/impl/SubTypeValidator",
+      "validateSubType",
+      "(Lcom/fasterxml/jackson/databind/DeserializationContext;Lcom/fasterxml/jackson/databind/JavaType;)V"
+    ],
+    "Math-33": [
+      "org/apache/commons/math3/optimization/linear/SimplexTableau",
+      "dropPhase1Objective",
+      "()V"
+    ]
+  },
+  "primary": [
+    "Closure-131",
+    "Closure-65",
+    "Lang-42",
+    "Math-79"
+  ],
+  "feasible_bins": {
+    "Closure-131": [
+      0,
+      1,
+      2
+    ],
+    "Closure-65": [
+      0,
+      1,
+      2
+    ],
+    "Lang-42": [
+      0,
+      1,
+      2
+    ],
+    "Math-79": [
+      0,
+      1,
+      2
+    ]
+  },
+  "denominators": "44 fixed PASS/FAIL rows eligible for focal line/branch; 41 primary fixed PASS/FAIL rows eligible for selected-loop coverage. Report all 144 attempts, missing is not zero. A reached loop with zero body entries differs from bypass."
+}

@@ -1,0 +1,136 @@
+Generate Java unit tests for the focal method below. Use only the supplied production-code context, the Java standard library, and the accessible API signatures of this version. Infer expected externally observable behavior from the method's contract and surrounding source. Exercise representative normal and boundary inputs, plus exceptional inputs only where appropriate. Write meaningful assertions that could reveal incorrect behavior, not assertions that merely reproduce arbitrary implementation details.
+
+Return exactly one Java source file, with the required package, containing public class GeneratedLoopTest extending junit.framework.TestCase. Use public void test...() methods, JUnit 3 assertions, valid Java 11 syntax, and imports that match this version. Make tests deterministic and self-contained. Do not use reflection, private members, external files, network access, subprocesses, native code, sleeps, environment modification, or test dependencies beyond JUnit and the production API. In-memory strings, arrays and streams are allowed. Do not modify production code. Return only the Java source code (a single Java code fence is acceptable).
+
+Additionally, design tests specifically around the selected conventional for-loop in the focal method. When feasible, exercise zero iterations (distinguish bypass of the whole loop from zero body executions), exactly one iteration, and multiple iterations. Consider initialization, continuation conditions, updates, boundary values, early exits and values processed inside the loop. Use observable assertions to check correctness of the behavior produced by these paths. Do not invent infeasible iteration counts or rely on implementation edits to measure them.
+Selected loop header (from the supplied method): for (int i = getNumObjectiveFunctions(); i < getArtificialVariableOffset(); i++)
+
+Required package: org.apache.commons.math3.optimization.linear
+Focal class: org.apache.commons.math3.optimization.linear.SimplexTableau
+Focal method: dropPhase1Objective
+
+PRODUCTION SOURCE (focal method)
+/**
+     * Removes the phase 1 objective function, positive cost non-artificial variables,
+     * and the non-basic artificial variables from this tableau.
+     */
+    protected void dropPhase1Objective() {
+        if (getNumObjectiveFunctions() == 1) {
+            return;
+        }
+
+        List<Integer> columnsToDrop = new ArrayList<Integer>();
+        columnsToDrop.add(0);
+
+        // positive cost non-artificial variables
+        for (int i = getNumObjectiveFunctions(); i < getArtificialVariableOffset(); i++) {
+            final double entry = tableau.getEntry(0, i);
+            if (Precision.compareTo(entry, 0d, maxUlps) > 0) {
+                columnsToDrop.add(i);
+            }
+        }
+
+        // non-basic artificial variables
+        for (int i = 0; i < getNumArtificialVariables(); i++) {
+          int col = i + getArtificialVariableOffset();
+          if (getBasicRow(col) == null) {
+            columnsToDrop.add(col);
+          }
+        }
+
+        double[][] matrix = new double[getHeight() - 1][getWidth() - columnsToDrop.size()];
+        for (int i = 1; i < getHeight(); i++) {
+          int col = 0;
+          for (int j = 0; j < getWidth(); j++) {
+            if (!columnsToDrop.contains(j)) {
+              matrix[i - 1][col++] = tableau.getEntry(i, j);
+            }
+          }
+        }
+
+        for (int i = columnsToDrop.size() - 1; i >= 0; i--) {
+          columnLabels.remove((int) columnsToDrop.get(i));
+        }
+
+        this.tableau = new Array2DRowRealMatrix(matrix);
+        this.numArtificialVariables = 0;
+    }
+
+
+ACCESSIBLE PRODUCTION API DECLARATIONS (same version)
+Compiled from "SimplexTableau.java"
+class org.apache.commons.math3.optimization.linear.SimplexTableau implements java.io.Serializable {
+  org.apache.commons.math3.optimization.linear.SimplexTableau(org.apache.commons.math3.optimization.linear.LinearObjectiveFunction, java.util.Collection<org.apache.commons.math3.optimization.linear.LinearConstraint>, org.apache.commons.math3.optimization.GoalType, boolean, double);
+  org.apache.commons.math3.optimization.linear.SimplexTableau(org.apache.commons.math3.optimization.linear.LinearObjectiveFunction, java.util.Collection<org.apache.commons.math3.optimization.linear.LinearConstraint>, org.apache.commons.math3.optimization.GoalType, boolean, double, int);
+  protected void initializeColumnLabels();
+  protected org.apache.commons.math3.linear.RealMatrix createTableau(boolean);
+  public java.util.List<org.apache.commons.math3.optimization.linear.LinearConstraint> normalizeConstraints(java.util.Collection<org.apache.commons.math3.optimization.linear.LinearConstraint>);
+  protected final int getNumObjectiveFunctions();
+  protected static double getInvertedCoefficientSum(org.apache.commons.math3.linear.RealVector);
+  protected java.lang.Integer getBasicRow(int);
+  protected void dropPhase1Objective();
+  boolean isOptimal();
+  protected org.apache.commons.math3.optimization.PointValuePair getSolution();
+  protected void divideRow(int, double);
+  protected void subtractRow(int, int, double);
+  protected final int getWidth();
+  protected final int getHeight();
+  protected final double getEntry(int, int);
+  protected final void setEntry(int, int, double);
+  protected final int getSlackVariableOffset();
+  protected final int getArtificialVariableOffset();
+  protected final int getRhsOffset();
+  protected final int getNumDecisionVariables();
+  protected final int getOriginalNumDecisionVariables();
+  protected final int getNumSlackVariables();
+  protected final int getNumArtificialVariables();
+  protected final double[][] getData();
+  public boolean equals(java.lang.Object);
+  public int hashCode();
+}
+
+Compiled from "LinearObjectiveFunction.java"
+public class org.apache.commons.math3.optimization.linear.LinearObjectiveFunction implements java.io.Serializable {
+  public org.apache.commons.math3.optimization.linear.LinearObjectiveFunction(double[], double);
+  public org.apache.commons.math3.optimization.linear.LinearObjectiveFunction(org.apache.commons.math3.linear.RealVector, double);
+  public org.apache.commons.math3.linear.RealVector getCoefficients();
+  public double getConstantTerm();
+  public double getValue(double[]);
+  public double getValue(org.apache.commons.math3.linear.RealVector);
+  public boolean equals(java.lang.Object);
+  public int hashCode();
+}
+
+Compiled from "LinearConstraint.java"
+public class org.apache.commons.math3.optimization.linear.LinearConstraint implements java.io.Serializable {
+  public org.apache.commons.math3.optimization.linear.LinearConstraint(double[], org.apache.commons.math3.optimization.linear.Relationship, double);
+  public org.apache.commons.math3.optimization.linear.LinearConstraint(org.apache.commons.math3.linear.RealVector, org.apache.commons.math3.optimization.linear.Relationship, double);
+  public org.apache.commons.math3.optimization.linear.LinearConstraint(double[], double, org.apache.commons.math3.optimization.linear.Relationship, double[], double);
+  public org.apache.commons.math3.optimization.linear.LinearConstraint(org.apache.commons.math3.linear.RealVector, double, org.apache.commons.math3.optimization.linear.Relationship, org.apache.commons.math3.linear.RealVector, double);
+  public org.apache.commons.math3.linear.RealVector getCoefficients();
+  public org.apache.commons.math3.optimization.linear.Relationship getRelationship();
+  public double getValue();
+  public boolean equals(java.lang.Object);
+  public int hashCode();
+}
+
+Compiled from "Relationship.java"
+public final class org.apache.commons.math3.optimization.linear.Relationship extends java.lang.Enum<org.apache.commons.math3.optimization.linear.Relationship> {
+  public static final org.apache.commons.math3.optimization.linear.Relationship EQ;
+  public static final org.apache.commons.math3.optimization.linear.Relationship LEQ;
+  public static final org.apache.commons.math3.optimization.linear.Relationship GEQ;
+  public static org.apache.commons.math3.optimization.linear.Relationship[] values();
+  public static org.apache.commons.math3.optimization.linear.Relationship valueOf(java.lang.String);
+  public java.lang.String toString();
+  public org.apache.commons.math3.optimization.linear.Relationship oppositeRelationship();
+  static {};
+}
+
+Compiled from "GoalType.java"
+public final class org.apache.commons.math3.optimization.GoalType extends java.lang.Enum<org.apache.commons.math3.optimization.GoalType> implements java.io.Serializable {
+  public static final org.apache.commons.math3.optimization.GoalType MAXIMIZE;
+  public static final org.apache.commons.math3.optimization.GoalType MINIMIZE;
+  public static org.apache.commons.math3.optimization.GoalType[] values();
+  public static org.apache.commons.math3.optimization.GoalType valueOf(java.lang.String);
+  static {};
+}

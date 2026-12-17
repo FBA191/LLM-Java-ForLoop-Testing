@@ -1,0 +1,21 @@
+{
+  "candidate": "R134",
+  "case": "Lang-42",
+  "model": "qwen2.5:7b",
+  "variant": "loop_aware",
+  "repeat": 3,
+  "source_sha256": "7c7b060c1cbbea426eb8b6d094866fcdd42c3befdf8455048fde97ef1e217faa",
+  "buggy_tests": 9,
+  "buggy_failures": 1,
+  "buggy_errors": 0,
+  "fixed_tests": 9,
+  "fixed_failures": 0,
+  "fixed_errors": 0,
+  "failed_test": "testEscapeWithUnicodeChar",
+  "expected": "&#128512;",
+  "buggy_observed": "&#55357;&#56832;",
+  "causal_assessment": "CONFIRMED_LOOP_RELATED_DIFFERENTIAL",
+  "reason": "Buggy escape loop processes UTF-16 surrogate code units independently. Fixed loop reads a full Unicode code point and advances across both units. The failing assertion checks exactly this behavior. Same exact test passed fixed and failed buggy, not a compile/error artifact.",
+  "reviewer": "assistant-assisted source and logged assertion review; not independent human-expert certification",
+  "evaluation_archive_sha256": "19fb24efb619ad8787b8d5b56bcdda88a4cce99d5cf5cfd93a88cfc16dc3aeda"
+}

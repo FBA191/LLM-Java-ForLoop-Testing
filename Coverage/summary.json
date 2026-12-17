@@ -1,0 +1,34 @@
+{
+  "planned": 144,
+  "coverage_eligible": 44,
+  "primary_loop_eligible": 41,
+  "coverage_status_counts": {
+    "MEASURED": 44,
+    "NOT_MEASURED_PRIOR_INELIGIBLE": 100
+  },
+  "loop_status_counts": {
+    "MEASURED": 41,
+    "NOT_MEASURED_SUPPLEMENTARY": 72,
+    "NOT_MEASURED_PRIOR_INELIGIBLE": 31
+  },
+  "coverage_cases_with_validated_controls": {
+    "Closure-131": true,
+    "Closure-65": true,
+    "Lang-42": true,
+    "Math-79": true,
+    "Closure-120": true,
+    "Compress-23": true,
+    "JacksonDatabind-93": true,
+    "Math-33": true
+  },
+  "loop_cases_with_validated_controls": {
+    "Closure-131": true,
+    "Closure-65": true,
+    "Lang-42": true,
+    "Math-79": true
+  },
+  "confirmed_differential_trials": [
+    "R134"
+  ],
+  "limitations": "Coverage conditional on executable fixed-version results, with paired and full planned-denominator results to be analyzed separately. Supplementary cases have no asserted loop-bin denominator. No model generation or repair."
+}
