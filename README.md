@@ -24,6 +24,10 @@ Preliminary master's research evaluating whether explicit for-loop iteration gui
 
 The candidate R134 (Lang-42, Qwen 2.5 7B, loop-aware, seed 44) passed the fixed revision and had one assertion failure on the buggy revision. AI-assisted source/log review supports loop-related attribution; independent human review remains pending. The exploratory sample does not establish general model superiority.
 
+### Interpretation of R134 review labels
+
+For R134, the labels `CONFIRMED_LOOP_RELATED_DIFFERENTIAL` and `causal_detection_confirmed=True` reflect an AI-assisted assessment of the archived source and execution logs. They do not indicate independent human verification, which remains pending. The `causal_detection_confirmed` flag is assigned to R134 in the archived analysis script; it is not derived from a completed independent review. R134 should therefore be reported as a candidate historical differential pending independent confirmation. The original data and evidence archives are retained unchanged for traceability.
+
 ## Repository contents
 
 - `Dataset/`: frozen design, plan, model/environment identifiers and generation status.
