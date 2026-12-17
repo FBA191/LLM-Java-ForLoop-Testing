@@ -28,12 +28,12 @@ The candidate R134 (Lang-42, Qwen 2.5 7B, loop-aware, seed 44) passed the fixed 
 
 - `Dataset/`: frozen design, plan, model/environment identifiers and generation status.
 - `Prompts/`: 16 exact case/condition prompts.
-- `Generated_Tests/`: extracted Java tests from the main generation run; format failures and raw model responses are in the evidence archive.
+- `Generated_Tests/`: extracted Java tests from the main generation run; format failures and raw model responses are retained in the separate local evidence archive.
 - `Scripts/`: original Phase 20 generation, evaluation, measurement and analysis code.
 - `Results/`: consolidated attempt-level data and descriptive summaries.
 - `Coverage/`: measurement records and reference controls.
 - `Validation/`: review manifest and isolated evaluation evidence tables.
-- `Experiment_Evidence.zip`: original exported experiment archives, developmental pilots, scripts, review manifests and analysis packages; see its MANIFEST.csv for hashes. Extract it to inspect raw per-trial prompts/responses, compile and JUnit logs, coverage data and R134 evidence.
+- `Experiment_Evidence.zip` (prepared locally; upload pending): original exported experiment archives, developmental pilots, scripts, review manifests and analysis packages; see its MANIFEST.csv for hashes. Extract it to inspect raw per-trial prompts/responses, compile and JUnit logs, coverage data and R134 evidence.
 
 ## Reproduction status
 
